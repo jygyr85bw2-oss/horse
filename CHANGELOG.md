@@ -2,6 +2,11 @@
 
 ## 27 December 2026
 
+### Juan
+
+- Every vehicle, weapon, business and sport is now called Juan. Lists you pick from say what sort of Juan it is.
+- The game opens on a lesson about how horses move. Type the password in the bottom right corner to play.
+
 ### Cloth, physics and real walking
 
 - Clothes move: hems, sleeves, trouser legs and long hair swing, catch the wind and crease where an arm or leg bends. Gaius’s leather skirt is made of real hanging strips.
@@ -22,7 +27,7 @@
 - Photographed brick, slate, tarmac, paving, grass and sand on every building and street, here and abroad.
 - Trees with real leaves, grass you can see the blades of, and front doors, curtains and blinds that differ from house to house.
 - Everyday cars and vans redrawn with modern faces, darker glass and UK number plates.
-- 35 hand weapons remade from the real things, from the gladius and the claymore to a cricket bat and a garden gnome, and you carry them where you can see them.
+- 35 hand weapons remade from the real things, and you carry them where you can see them.
 - Gaius’s helmet, belt and leather skirt remade.
 - Fixed: windows and street lamps now go dark in a power cut, and the power station’s rooms are lit again.
 
@@ -130,7 +135,7 @@
 
 ### Supercars, tanks and realistic sound
 
-- A Porsche 919 Evo, twelve supercars and hypercars, and five tanks.
+- An automatic racing car, twelve supercars and hypercars, and five tanks.
 - Engines built from their cylinders firing, and sounds that come from where they happen.
 - Touch buttons for everything the keyboard could do.
 

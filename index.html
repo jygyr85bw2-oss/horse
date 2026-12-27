@@ -31,6 +31,111 @@ button{font-family:var(--ui)}
 </style>
 </head>
 <body>
+<!-- the lesson you see first. The game waits behind it until the password goes in the bottom right corner -->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Zilla+Slab:wght@600;700&display=swap');
+#lesson{--paper:#fdfdfa;--rule:#d3e2f1;--margin:#e58a86;--ink:#1c2a48;--soft:#53607c;--cover:#2c6a50;--mark:#ffe873;--row:30px;position:fixed;inset:0;z-index:1000;overflow:auto;-webkit-overflow-scrolling:touch;touch-action:auto;-webkit-user-select:text;user-select:text;color-scheme:light;color:var(--ink);background:var(--paper);font:400 18px/var(--row) "Atkinson Hyperlegible",Verdana,sans-serif}
+#lesson *{letter-spacing:0;text-transform:none}
+#lesson .ls-cover{background:var(--cover);color:#f4f8f1;padding:calc(18px + env(safe-area-inset-top)) 24px 18px max(116px,calc((100vw - 960px)/2 + 116px))}
+#lesson .ls-cover p{margin:0;font-size:17px;line-height:24px}
+#lesson .ls-page{position:relative;min-height:100%;padding:var(--row) 24px 150px max(116px,calc((100vw - 960px)/2 + 116px));background:linear-gradient(90deg,transparent calc(max(92px,(100vw - 960px)/2 + 92px)),var(--margin) 0,var(--margin) calc(max(92px,(100vw - 960px)/2 + 92px) + 2px),transparent 0),repeating-linear-gradient(transparent 0 calc(var(--row) - 1px),var(--rule) calc(var(--row) - 1px) var(--row));background-position:0 0,0 -7px}
+#lesson .ls-page>*{max-width:680px}
+#lesson h1{font:700 44px/60px "Zilla Slab",Georgia,serif;margin:0 0 var(--row);text-wrap:balance}
+#lesson h2{font:700 26px/var(--row) "Zilla Slab",Georgia,serif;margin:calc(var(--row)*2) 0 var(--row)}
+#lesson p,#lesson ul,#lesson ol{margin:0 0 var(--row);padding:0}#lesson li{list-style:none}
+#lesson b{font-weight:700}#lesson mark{background:linear-gradient(transparent 15%,var(--mark) 15% 88%,transparent 88%);color:inherit;padding:0 3px}
+#lesson .ls-fig{background:var(--paper);border:2px solid var(--ink);border-radius:4px;margin:0 0 var(--row);padding:16px}
+#lesson .ls-tabs{display:flex;flex-wrap:wrap;gap:8px}
+#lesson .ls-tabs button,#lesson .ls-check{appearance:none;min-height:44px;padding:6px 18px;border:2px solid var(--ink);border-radius:4px;background:#fff;color:var(--ink);font:700 17px/24px "Atkinson Hyperlegible",Verdana,sans-serif;cursor:pointer}
+#lesson .ls-tabs button[aria-pressed=true]{background:var(--ink);color:#fff}
+#lesson button:focus-visible,#lesson input:focus-visible{outline:3px solid #1f6fd0;outline-offset:2px}
+#lesson .ls-gait{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;align-items:center;margin-top:16px}
+#lesson svg{display:block;width:100%;height:auto}#lesson svg text{font:700 13px "Atkinson Hyperlegible",Verdana,sans-serif;fill:var(--ink)}
+#lesson .hoof{fill:none;stroke:var(--soft);stroke-width:5;opacity:.35}#lesson .hoof.on{stroke:var(--cover);stroke-width:8;opacity:1}
+#lesson .ls-say{margin:12px 0 0;min-height:60px}
+#lesson .ls-calc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}#lesson .ls-calc label{display:block}#lesson .ls-calc input{width:100%;accent-color:var(--cover);height:32px;margin:0;-webkit-appearance:auto;appearance:auto;background:none;border:0;padding:0}
+#lesson output{font-weight:700}#lesson .ls-ans{margin:12px 0 0;font-size:20px}
+#lesson table{border-collapse:collapse;width:100%;background:var(--paper);margin:0 0 var(--row);font-variant-numeric:tabular-nums}#lesson th,#lesson td{text-align:left;border:1px solid #9fb2cc;padding:4px 10px;line-height:24px;font-size:17px}#lesson th{background:#e6eff8}
+#lesson fieldset{border:0;margin:0 0 var(--row);padding:0}#lesson legend{padding:0;font-weight:700}#lesson fieldset label{display:block;cursor:pointer}#lesson fieldset input{width:18px;height:18px;margin:0 10px 0 0;vertical-align:-3px;accent-color:var(--cover)}
+#lesson fieldset.ok legend::after{content:"\00a0\00a0\2713\00a0 correct";color:#1d7a43}#lesson fieldset.no legend::after{content:"\00a0\00a0\2717\00a0 try again";color:#b3261e}
+#lesson .ls-note{position:absolute;margin-left:calc(-1*(92px - 8px) - 24px);width:80px;font-size:14px;line-height:18px;color:var(--soft);text-align:right}
+#gatePw{position:fixed;right:0;bottom:0;z-index:2;display:flex;align-items:center;gap:6px;margin:0;padding:8px calc(10px + env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) 10px;background:#e6eff8;border:1px solid #9fb2cc;border-width:1px 0 0 1px;border-radius:6px 0 0 0}
+#gatePw label{font-size:14px;line-height:20px;color:var(--soft)}
+#gatePw input{width:112px;height:34px;padding:0 8px;border:1px solid #7d90ad;border-radius:3px;background:#fff;color:var(--ink);font:400 16px "Atkinson Hyperlegible",Verdana,sans-serif}
+#gatePw button{height:34px;padding:0 12px;border:0;border-radius:3px;background:var(--cover);color:#fff;font:700 15px "Atkinson Hyperlegible",Verdana,sans-serif;cursor:pointer}
+#gatePw p{position:absolute;right:10px;bottom:100%;margin:0 0 6px;padding:2px 10px;background:#b3261e;color:#fff;border-radius:3px;font-size:15px;line-height:24px;white-space:nowrap}
+@media (max-width:640px){#lesson{font-size:17px}#lesson .ls-cover{padding-left:44px;padding-right:16px}#lesson .ls-page{padding-left:44px;padding-right:16px;background:linear-gradient(90deg,transparent 28px,var(--margin) 0 30px,transparent 0),repeating-linear-gradient(transparent 0 calc(var(--row) - 1px),var(--rule) calc(var(--row) - 1px) var(--row));background-position:0 0,0 -7px}#lesson h1{font-size:36px;line-height:45px}#lesson .ls-note{display:none}#lesson .ls-gait{grid-template-columns:minmax(0,1fr);gap:14px}#lesson .ls-gait svg:first-child{width:150px}#lesson .ls-calc{grid-template-columns:1fr}#lesson .ls-fig{padding:12px}}
+</style>
+<main id="lesson">
+  <div class="ls-cover"><p>Science: speed and motion</p></div>
+  <div class="ls-page">
+    <h1>How a horse moves</h1>
+    <p>A horse has four main ways of getting about, called <mark>gaits</mark>. In each one the feet come down in a different order. By the end of this lesson you’ll be able to work out how fast a horse is going from the length of its stride.</p>
+    <h2>The four gaits</h2>
+    <p class="ls-note">Choose a gait and watch the feet.</p>
+    <div class="ls-fig">
+      <div class="ls-tabs" id="lsTabs"><button type="button" data-g="0" aria-pressed="true">Walk</button><button type="button" data-g="1" aria-pressed="false">Trot</button><button type="button" data-g="2" aria-pressed="false">Canter</button><button type="button" data-g="3" aria-pressed="false">Gallop</button></div>
+      <div class="ls-gait">
+        <svg viewBox="0 0 184 190" role="img" aria-label="Four hoofprints seen from above, with the horse facing up the page">
+          <text x="38" y="14" text-anchor="middle">Left</text><text x="146" y="14" text-anchor="middle">Right</text>
+          <path class="hoof" data-f="1" d="M24 74 C10 40 30 28 38 28 C46 28 66 40 52 74"/><path class="hoof" data-f="3" d="M132 74 C118 40 138 28 146 28 C154 28 174 40 160 74"/>
+          <path class="hoof" data-f="0" d="M24 164 C10 130 30 118 38 118 C46 118 66 130 52 164"/><path class="hoof" data-f="2" d="M132 164 C118 130 138 118 146 118 C154 118 174 130 160 164"/>
+          <text x="92" y="56" text-anchor="middle">front</text><text x="92" y="146" text-anchor="middle">hind</text>
+        </svg>
+        <svg id="lsBars" viewBox="0 0 320 150" role="img" aria-label="When each foot is on the ground during one stride"></svg>
+      </div>
+      <p class="ls-say" id="lsSay" aria-live="polite"></p>
+    </div>
+    <table><thead><tr><th>Gait</th><th>Beats</th><th>Stride</th><th>Usual speed</th></tr></thead><tbody><tr><td>Walk</td><td>4</td><td>about 1.7 m</td><td>6 km/h</td></tr><tr><td>Trot</td><td>2</td><td>about 2.7 m</td><td>13 km/h</td></tr><tr><td>Canter</td><td>3</td><td>about 3.5 m</td><td>20 km/h</td></tr><tr><td>Gallop</td><td>4</td><td>about 6 m</td><td>48 km/h</td></tr></tbody></table>
+    <h2>Working out the speed</h2>
+    <p>One <mark>stride</mark> is a full cycle: every foot has come down once. If you know how long a stride is and how many the horse takes each second, multiply them.</p>
+    <p><b>speed = stride length × strides per second</b></p>
+    <p>A trotting horse with a 3 m stride, taking 1.5 strides a second, covers 3 × 1.5 = 4.5 metres every second. To change metres per second into kilometres per hour, multiply by 3.6. That makes 16.2 km/h.</p>
+    <p class="ls-note">Move the sliders to try your own.</p>
+    <div class="ls-fig">
+      <div class="ls-calc"><label>Stride length: <output id="lsLo">3.0 m</output><input id="lsL" type="range" min="1" max="7" step="0.1" value="3"></label><label>Strides per second: <output id="lsRo">1.5</output><input id="lsR" type="range" min="0.5" max="2.5" step="0.1" value="1.5"></label></div>
+      <p class="ls-ans" id="lsAns" aria-live="polite"></p>
+    </div>
+    <h2>Do all four feet ever leave the ground?</h2>
+    <p>For a long time nobody could tell, because a galloping horse is too quick for the eye. In 1878 the photographer Eadweard Muybridge set up a row of cameras beside a track in California, each one set off as the horse went past. His pictures showed that there is a moment with all four feet in the air. It isn’t when the legs are stretched out, as painters used to show it, but when they are gathered under the body.</p>
+    <p>This moment is called <mark>suspension</mark>. A horse has one in the trot, the canter and the gallop. In a walk there is always a foot on the ground.</p>
+    <h2>Check what you know</h2>
+    <form id="lsQuiz">
+      <fieldset data-a="b"><legend>1. Which gait has two beats?</legend><label><input type="radio" name="q1" value="a">Walk</label><label><input type="radio" name="q1" value="b">Trot</label><label><input type="radio" name="q1" value="c">Canter</label></fieldset>
+      <fieldset data-a="c"><legend>2. A horse takes 2 strides a second. Each is 3 m long. How fast is it going?</legend><label><input type="radio" name="q2" value="a">1.5 m/s</label><label><input type="radio" name="q2" value="b">5 m/s</label><label><input type="radio" name="q2" value="c">6 m/s</label></fieldset>
+      <fieldset data-a="a"><legend>3. What is 10 m/s in kilometres per hour?</legend><label><input type="radio" name="q3" value="a">36 km/h</label><label><input type="radio" name="q3" value="b">10 km/h</label><label><input type="radio" name="q3" value="c">3.6 km/h</label></fieldset>
+      <fieldset data-a="a"><legend>4. In which gait is there always a foot on the ground?</legend><label><input type="radio" name="q4" value="a">Walk</label><label><input type="radio" name="q4" value="b">Canter</label><label><input type="radio" name="q4" value="c">Gallop</label></fieldset>
+      <button class="ls-check" type="submit">Check my answers</button>
+      <p id="lsScore" aria-live="polite" style="margin-top:14px"></p>
+    </form>
+  </div>
+  <form id="gatePw" autocomplete="off"><p id="gateNo" role="alert" hidden>That’s not the password</p><label for="gateIn">Password</label><input id="gateIn" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="24"><button type="submit">Go</button></form>
+</main>
+<script>
+(function () {
+  var $ = function (i) { return document.getElementById(i); }, L = $('lesson'), was = document.title, let_in; document.title = 'How a horse moves: speed and motion';
+  window.__gate = new Promise(function (r) { let_in = r; });
+  /* feet: left hind, left front, right hind, right front. on: when each lands in the stride, for: how long it stays down */
+  var G = [
+    { s: 1.7, on: [0, 0.25, 0.5, 0.75], f: 0.62, t: 'Four even beats: left hind, left front, right hind, right front. Two or three feet are always on the ground, so it’s very steady.' },
+    { s: 1.25, on: [0, 0.5, 0.5, 0], f: 0.42, t: 'Two beats. The feet work in diagonal pairs: left hind with right front, then right hind with left front. There’s a moment in the air between each pair.' },
+    { s: 1.05, on: [0, 0.27, 0.27, 0.52], f: 0.33, t: 'Three beats: one hind foot, then a diagonal pair, then the last front foot. After that all four feet are off the ground.' },
+    { s: 0.8, on: [0, 0.4, 0.12, 0.54], f: 0.24, t: 'Four quick beats: hind, hind, front, front. The canter’s diagonal pair splits up. Then the legs gather under the body and the horse is in the air.' }], g = 0, t0 = performance.now(), hoof = L.querySelectorAll('.hoof'), bars = $('lsBars'), still = matchMedia('(prefers-reduced-motion: reduce)').matches, line;
+  function draw() {
+    var n = ['Left hind', 'Left front', 'Right hind', 'Right front'], h = ''; for (var i = 0; i < 4; i++) { var y = 10 + i * 32; h += '<text x="0" y="' + (y + 15) + '">' + n[i] + '</text><rect x="84" y="' + y + '" width="232" height="20" fill="#e6eff8"/>'; [0, -1].forEach(function (k) { var a = Math.max(0, G[g].on[i] + k), b = Math.min(1, G[g].on[i] + k + G[g].f); if (b > a) h += '<rect x="' + (84 + a * 232) + '" y="' + y + '" width="' + (b - a) * 232 + '" height="20" rx="3" fill="#2c6a50"/>'; }); }
+    bars.innerHTML = h + '<line id="lsNow" x1="84" x2="84" y1="4" y2="134" stroke="#b3261e" stroke-width="2.5"/><text x="200" y="149" text-anchor="middle">one stride</text>'; line = $('lsNow'); $('lsSay').textContent = G[g].t;
+  }
+  function tick(now) { if (!L.isConnected) return; var p = still ? 0.05 : ((now - t0) / 1000 / G[g].s / 1.6) % 1; for (var i = 0; i < 4; i++) { var f = +hoof[i].getAttribute('data-f'), d = (p - G[g].on[f] + 1) % 1; hoof[i].setAttribute('class', 'hoof' + (d < G[g].f ? ' on' : '')); } line.setAttribute('x1', 84 + p * 232); line.setAttribute('x2', 84 + p * 232); if (!still) requestAnimationFrame(tick); }
+  $('lsTabs').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; g = +b.dataset.g; t0 = performance.now(); this.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); draw(); if (still) tick(0); });
+  function calc() { var l = +$('lsL').value, r = +$('lsR').value, v = l * r, k = v * 3.6; $('lsLo').textContent = l.toFixed(1) + ' m'; $('lsRo').textContent = r.toFixed(1); $('lsAns').innerHTML = l.toFixed(1) + ' × ' + r.toFixed(1) + ' = <b>' + v.toFixed(1) + ' m/s</b>, which is <b>' + k.toFixed(1) + ' km/h</b>. ' + (k < 9 ? 'That’s about walking speed.' : k < 17 ? 'That’s about right for a trot.' : k < 30 ? 'That’s about right for a canter.' : k < 71 ? 'That’s a gallop.' : 'No horse has ever been timed going that fast.'); }
+  $('lsL').addEventListener('input', calc); $('lsR').addEventListener('input', calc);
+  $('lsQuiz').addEventListener('submit', function (e) { e.preventDefault(); var n = 0, F = this.querySelectorAll('fieldset'); F.forEach(function (f) { var c = f.querySelector('input:checked'), ok = c && c.value === f.dataset.a; f.className = c ? (ok ? 'ok' : 'no') : ''; if (ok) n++; }); $('lsScore').textContent = 'You got ' + n + ' out of ' + F.length + '.'; });
+  function open() { document.title = was; L.remove(); let_in(); }
+  $('gatePw').addEventListener('submit', function (e) { e.preventDefault(); var i = $('gateIn'); if (i.value.trim().toLowerCase() === 'juan') { i.blur(); open(); return; } $('gateNo').hidden = false; i.value = ''; i.focus(); });
+  $('gateIn').addEventListener('input', function () { $('gateNo').hidden = true; });
+  draw(); calc(); requestAnimationFrame(tick); 
+})();
+</script>
 <canvas id="game" aria-label="Muddleton-on-Sea, seen through Gary's eyes"></canvas>
 <div id="vign" aria-hidden="true"></div>
 <canvas id="ov" aria-hidden="true"></canvas>
@@ -184,16 +289,16 @@ kbd{display:inline-block;min-width:26px;padding:3px 7px;border-radius:5px;backgr
         <tr><td><kbd>Space</kbd></td><td>Handbrake. Excellent for handbrake turns and hitting lamp posts.</td></tr>
         <tr><td><kbd>H</kbd> / <kbd>R</kbd> / <kbd>V</kbd></td><td>Horn / change radio station / cockpit or chase camera.</td></tr>
         <tr><td><kbd>F</kbd></td><td>Get out. Do it at speed and you&rsquo;ll bail out onto the tarmac.</td></tr>
-        <tr><td>Gear stick</td><td>Every car but the 919 is a manual with a proper H-pattern stick: 1, 3 and 5 across the top, 2, 4 and R across the bottom. Drag the knob through the gates (mouse or finger), or hold <kbd>C</kbd> for the clutch and move the mouse. While you hold the stick or the clutch the engine is disengaged; push the knob right into a gate to engage, let go short and it springs back to neutral. <kbd>Shift</kbd> / <kbd>Ctrl</kbd> change one gear up or down and the stick follows. The gas finds first from a standstill and holding the brake finds reverse.</td></tr>
+        <tr><td>Gear stick</td><td>Every car but one is a manual with a proper H-pattern stick: 1, 3 and 5 across the top, 2, 4 and R across the bottom. Drag the knob through the gates (mouse or finger), or hold <kbd>C</kbd> for the clutch and move the mouse. While you hold the stick or the clutch the engine is disengaged; push the knob right into a gate to engage, let go short and it springs back to neutral. <kbd>Shift</kbd> / <kbd>Ctrl</kbd> change one gear up or down and the stick follows. The gas finds first from a standstill and holding the brake finds reverse.</td></tr>
         <tr><td>Gearbox</td><td>Change up near the red line. Too high a gear and she bogs down; stop in third or above and she stalls (clutch in, or knock it into first, then press the gas). Too low a gear at speed locks the wheels and costs you engine, and the gearbox won&rsquo;t take one that&rsquo;s far too low: that gate stays shut until you come back to neutral.</td></tr>
         <tr><td>Grip</td><td>There isn&rsquo;t much. Floor it in first and the wheels spin; turn in too fast and the front ploughs on; lift or brake mid-corner and the back steps out (steer into the slide). The wheel takes a moment to wind on and gives less lock at speed. Rain, grass and sand are worse, and in the wet the brakes lock.</td></tr>
-        <tr><td>Porsche 919 Evo</td><td>Parked on the RAF Muddleton apron, in white with black and red. It&rsquo;s the only automatic in town: no clutch, no stick, it changes gear itself. Shift and Ctrl do nothing. Aero glue gives it more grip the faster it goes.</td></tr>
-        <tr><td>Supercars</td><td>Twelve supercars and hypercars turn up in traffic, on driveways and on Dave&rsquo;s lot instead of the odd sports car. Hypercars are rarer and quicker. Big power means big wheelspin: feed the throttle in.</td></tr>
+        <tr><td>The automatic Juan</td><td>Parked on the RAF Muddleton apron, in white with black and red. It&rsquo;s the only automatic in town: no clutch, no stick, it changes gear itself. Shift and Ctrl do nothing. Aero glue gives it more grip the faster it goes.</td></tr>
+        <tr><td>Supercars</td><td>Twelve supercars and hypercars turn up in traffic, on driveways and on Dave&rsquo;s lot instead of an ordinary Juan. Hypercars are rarer and quicker. Big power means big wheelspin: feed the throttle in.</td></tr>
         <tr><td>Tanks</td><td>Five main battle tanks sit on the RAF parade ground. <kbd>W</kbd>/<kbd>S</kbd> drive, <kbd>A</kbd>/<kbd>D</kbd> turn on the spot. The turret swings to wherever the crosshair is pointing. Click or <kbd>Space</kbd> fires the main gun (it reloads for a few seconds), hold <kbd>Right click</kbd> for the machine gun. Bullets barely scratch it. Stealing one brings the army.</td></tr>
         <tr><td>Speed</td><td>Past 30 mph the view widens, the road blurs and the wind gets loud. Turn off screen shake in Settings if the wobble is too much.</td></tr>
         <tr><td>Wounds</td><td>Hits land on a real body. A round or a blade through the brain, the heart, the arteries in the neck or the spinal cord kills outright (bosses just take a lot more). Lungs, liver, spleen, kidneys, stomach and guts do extra damage and bleed; a cut femoral or brachial artery bleeds out in seconds; a shattered femur hobbles and a shattered arm drops the weapon. A fatal shot plays an X-ray kill cam (any key skips it, and Settings can turn it off), and when you die the death screen shows your own X-ray and the wounds that did it. Wounds show on the body too: a small entry hole and a ragged exit wound where a round went through, slits and slashes from blades, charring and shrapnel from blasts. Vehicles show it as well: bullet holes, cracked glass, rounds out the far side, and torn, scorched metal after an RPG.</td></tr>
         <tr><td>Speed Strip</td><td>A dead-straight two-lane strip along the north edge of Muddleton Moor, up the Farm Track from Moor Lane. Stop behind the start line in anything and wait for the lights: the clock gives you reaction, 0-60, 0-100, the quarter mile with trap speed, the kilometre, the mile and top speed, and keeps your best for every vehicle. Brake after the mile gantry: there is a gravel trap and a tyre wall at the end.</td></tr>
-        <tr><td>Takedown</td><td>Walk up behind someone who isn&rsquo;t looking and press E. With a blade (gladius, claymore, sickle, Excalibur) you cut their throat; with anything else it&rsquo;s a chokehold that leaves them out cold for a minute.</td></tr>
+        <tr><td>Takedown</td><td>Walk up behind someone who isn&rsquo;t looking and press E. With a blade (any sharp Juan) you cut their throat; with anything else it&rsquo;s a chokehold that leaves them out cold for a minute.</td></tr>
         <tr><td>Emergency services</td><td>Hurt someone badly and a bystander rings 999. An ambulance comes and the paramedics treat or cover whoever&rsquo;s down; a burning wreck brings a fire engine. Traffic pulls over for blue lights.</td></tr>
         <tr><td>Police tactics</td><td>From two stars, a traffic car may line up on your rear quarter and spin you (TPAC). Slow right down with two of them about and they box you in and get out.</td></tr>
         <tr><td>Fire</td><td>Fire spreads across grass, gardens, hedges and trees: fastest downwind and in a heatwave, and embers jump ahead in a wind. Houses catch, burn out through the windows and spread along a terrace. Rain and hoses put it out. Catch fire yourself and get to water or out of it.</td></tr>
@@ -212,7 +317,7 @@ kbd{display:inline-block;min-width:26px;padding:3px 7px;border-radius:5px;backgr
         <tr><td>Starting up</td><td>Planes and boats start cold. A panel and checklist appear on the left: use the keys shown, or press <kbd>Q</kbd> to free the mouse and click switches. Jets: battery, fuel pumps, APU, hold start, throttle to idle between 15 and 30% RPM, generators, canopy, flaps, brake off. Get it wrong and you get a hot start, a flameout or no canopy. Settings has a quick-start option if it’s all too much.</td></tr>
         <tr><td>Missiles</td><td>In the fighter: keep a target ahead of your nose until the box goes red (LOCK), then <kbd>Right click</kbd> or <kbd>E</kbd>. <kbd>R</kbd> drops flares when something locks onto you. Land at RAF Muddleton to re-arm. Master arm (<kbd>X</kbd>) must be on.</td></tr>
         <tr><td>Drive-bys</td><td>Holding a gun in a car or open boat? Click (or tap Fire) to lean out, then click to shoot where you look.</td></tr>
-        <tr><td>Motorbikes</td><td>Sports bikes and mopeds lean into corners on their own. Too much lean, or hitting anything hard, and you come off: mash <kbd>A</kbd>/<kbd>D</kbd> to get up, then walk back and pick it up. Quads and mobility scooters stay upright.</td></tr>
+        <tr><td>Motorbikes</td><td>Fast bikes and mopeds lean into corners on their own. Too much lean, or hitting anything hard, and you come off: mash <kbd>A</kbd>/<kbd>D</kbd> to get up, then walk back and pick it up. Quads and mobility scooters stay upright.</td></tr>
         <tr><td>Helicopters</td><td>Police, air ambulance, army and attack helicopters at the airfield and the hospital. The rotor spins up on its own. <kbd>Shift</kbd> lifts, <kbd>Ctrl</kbd> (or <kbd>C</kbd>) sinks, let go to hover. <kbd>W</kbd>/<kbd>S</kbd> tilt you forward and back; the mouse turns. You can set down on flat roofs. Close to the ground it eases the descent, but come down fast or tilted and it crashes. The attack helicopter fires its gun with <kbd>Space</kbd> and rockets with <kbd>Right click</kbd>.</td></tr>
         <tr><td>Aeroplanes</td><td>An airliner, an airlifter, a club monoplane and a wartime fighter on the apron fly like the jets but slower and heavier; the airliner lowers its wheels on the approach. The wartime fighter sits on its tail until it's rolling.</td></tr>
         <tr><td>Sailing</td><td>The yacht goes as fast as the wind lets it: across the wind is quickest, straight into it you only have the little engine. <kbd>W</kbd> sheets the sails in, and she heels over in a gust. The hovercraft rides over sea and sand alike and slides like a puck. Swan pedalos and rowing boats are on the park lake.</td></tr>
@@ -235,13 +340,13 @@ kbd{display:inline-block;min-width:26px;padding:3px 7px;border-radius:5px;backgr
     <div class="tip"><b>Crimes leave evidence.</b> If nobody sees it, the police may still find it later. Enough evidence and they put out a description of what you were wearing: coppers who spot you in it will nick you. Change clothes at home. At night you can burgle houses and fence the goods at the pawn shop. At three stars, watch for roadblocks and stingers.</div>
     <div class="tip"><b>Everyone has an opinion of you.</b> Good deeds and quests make people friendly (and more likely to patch you up when you&rsquo;re bleeding). Crimes make them cross the road. Point a gun at someone and they&rsquo;ll put their hands up, then ring the police.</div>
     <div class="tip"><b>RAF Muddleton</b> is east of town. Trespassers get a warning, then soldiers. The jets and the warship are right there, though.</div>
-    <div class="tip"><b>The Golden Pier Horse</b> is at the end of the pier. His name is Juan. There’s tea and cake, and he likes a carrot.</div>
+    <div class="tip"><b>Juan</b> is at the end of the pier. He’s a horse. There’s tea and cake, and he likes a carrot.</div>
     <div class="tip"><b>Street Piano</b> (on the menu, or walk up to the painted piano in Market Square and press <kbd>E</kbd>): tiles fall down four lanes and you tap each lane, or press <kbd>D</kbd><kbd>F</kbd><kbd>J</kbd><kbd>K</kbd>, as a tile reaches the white line. Hold on for the long ones. Miss a tile and that note goes missing; miss a lot and the crowd goes to the pub. 45 songs on four levels, plus practice, endless, one miss and jam. Pick what you play from 23 instruments, and switch any song from your part to every instrument, where each one in the band gets its own coloured tiles and drops out if you miss it. Add your own MP3 or MIDI file and the game listens for the voice, bass, chords and drums and gives each of them tiles. If hits feel late, line up the sound in its Options.</div>
     <div class="tip"><b>The streets aren’t safe.</b> Every so often something happens: a mugger with a knife wants your wallet (pay up, talk him down, fight or run), a pickpocket lifts your cash (catch him and you get it back), a handbag gets snatched, a drunk wants a fight, or someone comes up behind you with a knife. Hold your guard facing him and you catch his wrist; otherwise you’re shanked and bleeding. Nights and the estates are worse. Not everything is bad: chuggers want a minute for the donkeys, and sometimes you find a tenner.</div>
-    <div class="tip"><b>The police learned their job.</b> Officers, SWAT and anyone who fights you in the street are run by neural networks trained by playing against each other millions of times. Expect shouted warnings, then pepper spray, Tasers, hands on and rugby tackles, and more of all of it with more stars. Armed officers only shoot at people with guns.</div>
+    <div class="tip"><b>The police learned their job.</b> Officers, SWAT and anyone who fights you in the street are run by neural networks trained by playing against each other millions of times. Expect shouted warnings, then pepper spray, Tasers, hands on and Juan tackles, and more of all of it with more stars. Armed officers only shoot at people with guns.</div>
     <div class="tip"><b>SWAT.</b> Four stars, or shooting at three, brings an armoured truck and a team of five: shield first, stun grenades, Tasers. There&rsquo;s a derelict print works on the corner of the High Street and Factory Road where you can bar the doors (<kbd>E</kbd>). It&rsquo;ll keep constables out. SWAT bring a ram.</div>
     <div class="tip"><b>The pub.</b> Bitter, lager, scrumpy, wine, whisky and shots at the Rose &amp; Crown, cans from the corner shop (<kbd>B</kbd> cracks one open anywhere), tonic wine at the chemist. Drink soaks in over half a minute: tipsy, merry, drunk, hammered, wrecked. The world sways and doubles, you stagger and fall over, you hit harder and feel less, and lads take offence. Too much and you’re sick, then you black out and wake up somewhere: at home, in a cell, or in A&amp;E. Try the drinking contest, or get a round in. Then there’s the hangover: a fry-up, a cuppa or paracetamol helps.</div>
-    <div class="tip"><b>More guns:</b> a machine pistol at Cash 4 Gold, and a sniper rifle (right click for the scope) and rocket launcher at Dave’s.</div>
+    <div class="tip"><b>More guns:</b> a machine pistol at the pawn shop, and a sniper rifle (right click for the scope) and rocket launcher at Dave’s.</div>
     <div class="tip"><b>Sandbox</b> (from the menu) unlocks everything: press <kbd>B</kbd> or tap Toybox to spawn cars, boats, jets, guns and people, change the weather and switch off the police.</div>
     <div class="tip"><b>Back Alley Duel</b> is a side-on two-player fight on one screen: each player has their own buttons on their own side. Or play the computer, or the AI you trained.</div>
     <div class="tip"><b>Train an AI</b>: 32 tiny neural-network brains start knowing nothing and learn the duel by evolution, from a standing dummy up to pros who parry, then a mob that attacks all at once and gets better as it does (past champions join in as ghosts). Watch one generation per fight, or let it run flat out. The kill test times how fast the champion gets through 1 to 20 people (the same people every time, three tries), one at a time or all at once. When it's ready, press Fight it. Your AI is saved on this device.</div>
@@ -586,7 +691,7 @@ body.touchmode .dpad{display:grid}.dpad.l{left:calc(10px + env(safe-area-inset-l
       <canvas id="labChart" width="460" height="150"></canvas>
       <canvas id="labChart2" width="460" height="150"></canvas>
       <div class="labRow"><button class="btn" type="button" id="labReset">Start from scratch</button></div>
-      <div class="confirm" id="labResetC" hidden><span>Wipe the brain and its history? Pick its weapon for the new life:</span><div class="labRow"><select id="labWpn"><option value="0">Gladius</option><option value="1">Claymore</option><option value="2">Spear</option><option value="3">Axe</option><option value="4">Frying pan</option></select><button class="btn r" type="button" id="labResetYes">Wipe it</button><button class="btn" type="button" id="labResetNo">Keep it</button></div></div>
+      <div class="confirm" id="labResetC" hidden><span>Wipe the brain and its history? Pick its weapon for the new life:</span><div class="labRow"><select id="labWpn"><option value="0">Juan (short)</option><option value="1">Juan (big)</option><option value="2">Juan (long)</option><option value="3">Juan (chopper)</option><option value="4">Juan (flat)</option></select><button class="btn r" type="button" id="labResetYes">Wipe it</button><button class="btn" type="button" id="labResetNo">Keep it</button></div></div>
     </div>
   </div>
 </section>
@@ -1793,7 +1898,7 @@ const SFX = {
   flip: { label: 'Card flip', fn(d, v, r) { const t = now(); const g = gainNode(d, 0); envAD(g, t, 0.3 * v, 0.004, 0.11); const bp = filt('bandpass', 1500, 1.5, g); sweep(bp.frequency, t, 1500 * r, 4200 * r, 0.1); noiseN(t, 0.14, bp); } },
   pick: { label: 'Ta-da', fn(d, v, r) { const t = now(); [1046.5, 1318.5, 1568, 2093].forEach((f, i) => { const st = t + i * 0.075; const g = gainNode(d, 0); envAD(g, st, 0.18 * v, 0.004, 0.35); oscN('triangle', f * r, st, 0.4, g); oscN('sine', f * 2 * r, st, 0.2, gainNode(g, 0.2)); }); } },
   kaching: { label: 'Ka-ching', fn(d, v, r) { const t = now(); [1320, 1760].forEach((f, i) => { const st = t + i * 0.07; const g = gainNode(d, 0); envAD(g, st, 0.16 * v, 0.002, 0.25); oscN('square', f * r, st, 0.3, filt('lowpass', 5000, 0.7, g)); }); const g2 = gainNode(d, 0); envAD(g2, t + 0.1, 0.08 * v, 0.01, 0.4); noiseN(t + 0.1, 0.45, filt('highpass', 6000, 0.7, g2)); } },
-  rattle: { label: 'Football rattle', fn(d, v, r) { const t = now(); for (let i = 0; i < 17; i++) { const st = t + i / 24; const g = gainNode(d, 0); envAD(g, st, 0.18 * v, 0.001, 0.03); noiseN(st, 0.04, filt('bandpass', 1800 * r, 3, g)); } } },
+  rattle: { label: 'Juan rattle', fn(d, v, r) { const t = now(); for (let i = 0; i < 17; i++) { const st = t + i / 24; const g = gainNode(d, 0); envAD(g, st, 0.18 * v, 0.001, 0.03); noiseN(st, 0.04, filt('bandpass', 1800 * r, 3, g)); } } },
   gibber: { label: 'Gibberish voice', fn(d, v, r, o = {}) { let t = now(); const base = (o.pitch || 200) * r; const n = o.syl || randi(4, 8); for (let i = 0; i < n; i++) { const sd = rand(0.06, 0.12); const [f1, f2] = pick(VOWELS); const last = i === n - 1; voiceSyl(d, t, base * rand(0.88, 1.2), sd, 0.3 * v, f1, f2, last ? (o.rising ? 1.35 : 0.75) : rand(0.92, 1.1)); t += sd + rand(0.005, 0.03); } } },
   ouch: { label: 'Oof', fn(d, v, r, o = {}) { const t = now(); const base = (o.pitch || 220) * r * 1.15; const [f1, f2] = pick([[570, 840], [300, 870], [730, 1090]]); voiceSyl(d, t, base * 1.2, 0.16, 0.34 * v, f1, f2, 0.6); if (chance(0.5)) voiceSyl(d, t + 0.17, base, 0.12, 0.25 * v, 530, 1840, 0.7); } },
   coo: { label: 'Pigeon', fn(d, v, r) { const t = now(); for (let i = 0; i < 2; i++) { const st = t + i * 0.32; const g = gainNode(d, 0); g.gain.setValueAtTime(0.0001, st); g.gain.exponentialRampToValueAtTime(0.18 * v, st + 0.05); g.gain.exponentialRampToValueAtTime(0.0001, st + 0.28); const o = oscN('sine', (i ? 360 : 420) * r, st, 0.3, g); o.frequency.linearRampToValueAtTime((i ? 320 : 390) * r, st + 0.25); } } },
@@ -2133,7 +2238,7 @@ const SLOT_DEFS = [
   { id: 'uiClick', cat: 'ui', label: 'Button click', desc: 'Every menu button', def: ['click'] },
   { id: 'uiFlip', cat: 'ui', label: 'Card flip', desc: 'Cards turning over', def: ['flip'] },
   { id: 'uiPick', cat: 'ui', label: 'Card taken', desc: 'Picking a card, finishing a quest step', def: ['pick'] },
-  { id: 'uiQuest', cat: 'ui', label: 'Quest complete', desc: 'Quests, gnomes and Excalibur', def: ['fanfare'] },
+  { id: 'uiQuest', cat: 'ui', label: 'Quest complete', desc: 'Quests, gnomes and Juan', def: ['fanfare'] },
   { id: 'uiLevel', cat: 'ui', label: 'Level up', desc: 'Every new level', def: ['levelup'] },
   { id: 'uiWave', cat: 'ui', label: 'Quest start, wave start', desc: 'Kick-off', def: ['whistle2'] },
   { id: 'uiClear', cat: 'ui', label: 'Wave cleared', desc: 'Full time at Fight Night', def: ['whistleLong'] },
@@ -3990,7 +4095,7 @@ const TOWN = {
       { name: 'Elmwood', x0: 40, y0: 150, x1: 380, y1: 410, peds: 0.6, kind: 'suburb' },
       { name: 'Wellington Estate', x0: 380, y0: 150, x1: 700, y1: 410, peds: 0.8, kind: 'estate' },
       { name: 'Mill Lane Industrial Estate', x0: 700, y0: 150, x1: 1000, y1: 410, peds: 0.4, kind: 'industrial' },
-      { name: 'Muddleton Town FC', x0: 1000, y0: 150, x1: 1360, y1: 410, peds: 0.5, kind: 'stadium' },
+      { name: 'Juan', x0: 1000, y0: 150, x1: 1360, y1: 410, peds: 0.5, kind: 'stadium' },
       { name: 'Victoria Park', x0: 40, y0: 410, x1: 380, y1: 700, peds: 0.8, kind: 'park' },
       { name: 'Market Square', x0: 380, y0: 410, x1: 700, y1: 560, peds: 1.4, kind: 'centre' },
       { name: 'Town Centre', x0: 700, y0: 410, x1: 1000, y1: 560, peds: 1.3, kind: 'centre' },
@@ -7418,7 +7523,7 @@ const PLAYER_TAUNTS = ['Come on then!', 'Is that it?!', 'My nan swings harder th
 const GENERIC_TAUNTS = ['Oi!', 'You what?!', 'Come on then!', 'Leave it, he’s not worth it!', 'Wanna go?', 'Bloody hell!', 'You absolute muppet!', 'Do one!', 'Having a mare, are we?', 'Tea break’s over!', 'Mate. Mate. MATE.', 'Who wears a skirt to a fight?'];
 const HURT_LINES = ['Ow!', 'Me arm!', 'That’s gonna leave a mark!', 'Not the face!', 'I’m telling me mum!', 'Oof!', 'Bloody hell!', 'Rude!'];
 const FLEE_LINES = ['Help! Police!', 'He’s got a sword!', 'Somebody call someone!', 'Not today, thank you!', 'I’m off!', 'Run, Barry, RUN!', 'This is a nice area!'];
-const AMBIENT_LINES = ['Lovely weather for ducks.', 'Mustn’t grumble.', 'Is it Tuesday?', 'Kettle’s on at mine.', 'They’ve put the price of crumpets up again.', 'Bin day tomorrow.', 'Nice skirt, love.', 'You’re not from round here, are you?', 'Are you lost, dear?', 'Can’t complain.', 'Typical.', 'Ooh, it’s parky.', 'Did you see the match?', 'That’ll be the council.', 'Fancy a brew?', 'It’ll rain later.'];
+const AMBIENT_LINES = ['Lovely weather for ducks.', 'Mustn’t grumble.', 'Is it Tuesday?', 'Kettle’s on at mine.', 'They’ve put the price of crumpets up again.', 'Bin day tomorrow.', 'Nice skirt, love.', 'You’re not from round here, are you?', 'Are you lost, dear?', 'Can’t complain.', 'Typical.', 'Ooh, it’s parky.', 'Did you see the Juan?', 'That’ll be the council.', 'Fancy a brew?', 'It’ll rain later.'];
 const VICTORY_LINES = ['Have that!', 'Ta-ra!', 'Mind how you go!', 'Back to Rome with you!', 'Cheerio!', 'And stay down!', 'Get in!'];
 const QUEUE_LINES = ['No pushing in!', 'I was here first!', 'Orderly queue, please.', 'Mind the queue, Doris.', 'Is this the queue?', 'Tut.'];
 const COP_LINES = ['Evening all.', 'You’re nicked!', 'What’s all this, then?', 'Come quietly, sunshine!', 'Stop in the name of the law!', 'Hello hello hello!', 'Right, you’re coming with me.'];
@@ -7439,7 +7544,7 @@ const NPC_TYPES = {
   jogger: { title: 'Jogger', hp: 50, weapon: null, voice: [180, 230], style: { torso: '#3ad0c8', legs: '#1d1d1d', shorts: true, shoe: '#f4f4f4' }, ai: { windup: 0.5, strike: 0.2, cd: [1, 1.6] }, civ: { temper: 0.2, speed: 1.05 }, taunts: ['On your left!', 'Can’t stop, PB!', 'Strava or it didn’t happen!'] },
   tourist: { title: 'Tourist', hp: 45, weapon: null, voice: [170, 240], style: { torso: '#ff7a5a', legs: '#d8c8a0', shorts: true, hat: 'straw', hatCol: '#e8d090', skin: '#f2b8a0', glasses: true }, ai: { windup: 0.8, strike: 0.3, cd: [1.4, 2.0] }, civ: { temper: 0.1, speed: 0.42 }, taunts: ['Is this Buckingham Palace?', 'Where is the sun?!', 'So quaint!', 'Photo! Photo!'] },
   vicar: { title: 'Vicar', hp: 55, weapon: null, voice: [150, 190], style: { torso: '#151515', legs: '#151515', sleeve: '#151515', longSleeve: true, belt: '#f4f4f4', glasses: true }, ai: { windup: 0.7, strike: 0.25, cd: [1.2, 2.0] }, civ: { temper: 0.1, speed: 0.45 }, taunts: ['Bless you, my child.', 'Turn the other cheek!', 'This is most un-Christian!', 'Tea and biscuits after, everyone.'] },
-  fan: { title: 'Football Fan', hp: 60, weapon: null, voice: [150, 200], style: { torso: '#1d3b8c', stripe: '#f4f4f4', legs: '#2b3a5a', hat: 'mohawk', hatCol: '#ffd23f' }, ai: { windup: 0.45, strike: 0.2, cd: [0.8, 1.4], styles: { slash: 2, thrust: 1 }, kick: 0.35 }, civ: { temper: 0.92, speed: 0.6 }, taunts: ['Come on you Muddlers!', 'Ref’s blind!', 'Who are ya?!', 'Easy! Easy!'] },
+  fan: { title: 'Juan Fan', hp: 60, weapon: null, voice: [150, 200], style: { torso: '#1d3b8c', stripe: '#f4f4f4', legs: '#2b3a5a', hat: 'mohawk', hatCol: '#ffd23f' }, ai: { windup: 0.45, strike: 0.2, cd: [0.8, 1.4], styles: { slash: 2, thrust: 1 }, kick: 0.35 }, civ: { temper: 0.92, speed: 0.6 }, taunts: ['Come on you Juans!', 'Ref’s blind!', 'Who are ya?!', 'Easy! Easy!'] },
   druid: { title: 'Druid', hp: 70, weapon: 'cane', voice: [130, 170], style: { torso: '#f2f0e8', coat: true, legs: '#f2f0e8', sleeve: '#f2f0e8', longSleeve: true, hat: 'hood', hatCol: '#f2f0e8', beard: '#d8d8d8' }, ai: { windup: 0.6, strike: 0.25, cd: [1.0, 1.7], styles: { overhead: 2, slash: 1 } }, civ: { temper: 0.6, speed: 0.4 }, taunts: ['The stones demand it!', 'Feel the ley lines!', 'Solstice is coming!', 'Om. OM.'] },
   enforcer: { title: 'Council Enforcement Officer', hp: 70, weapon: 'newspaper', voice: [140, 180], style: { torso: '#4a4f58', tie: '#b01a1a', legs: '#4a4f58', sleeve: '#4a4f58', longSleeve: true, hat: 'combover' }, ai: { windup: 0.55, strike: 0.22, cd: [0.9, 1.6], styles: { slash: 2, overhead: 1 }, block: 0.25 }, civ: { temper: 0.8, speed: 0.6 }, taunts: ['This is a council matter!', 'Have you filled in the form?', 'Section 12, sub-paragraph 4!', 'DENIED!'] },
   bobby: { title: 'Police Constable', team: 5, hp: 95, weapon: 'truncheon', voice: [140, 180], style: { torso: '#151a2e', legs: '#151a2e', sleeve: '#151a2e', longSleeve: true, hat: 'police', belt: '#2a2a2a' }, ai: { windup: 0.5, strike: 0.22, cd: [0.9, 1.6], styles: { overhead: 2, slash: 2 }, block: 0.3, shove: 0.5, kick: 0.2 }, civ: { temper: 1, speed: 0.5 }, taunts: COP_LINES },
@@ -7797,7 +7902,7 @@ for (const k of ['lad', 'mum', 'office', 'jogger', 'tourist', 'fan']) if (NPC_TY
 for (const k in CIV_MIX) CIV_MIX[k] = CIV_MIX[k].concat(k === 'industrial' ? ['builder', 'builder'] : k === 'hospital' ? ['nurse', 'nurse'] : k === 'centre' ? ['student', 'hipster', 'skater', 'builder'] : ['student', 'skater', 'hipster', 'builder']);
 const PHONE_LINES = ['Police? There’s a Roman bloke going mental!', '999? He’s got a SWORD!', 'Hello, police? Yes, a man in a skirt.', 'I’m reporting this. I’m reporting ALL of this.'];
 const FILM_LINES = ['This is going on TikTok.', 'Mate, this has gone viral already.', 'Are you getting this?!', 'Live on my story right now.', 'Sharon’s never going to believe this.'];
-const CHAT_LINES = [['Did you see the match?', 'Don’t talk to me about the match.'], ['How’s your mum?', 'Still mad about the bins.'], ['Fancy a pint later?', 'Go on then.'], ['It’s meant to rain.', 'It’s always meant to rain.'], ['Prices these days!', 'Criminal.']];
+const CHAT_LINES = [['Did you see the Juan?', 'Don’t talk to me about the Juan.'], ['How’s your mum?', 'Still mad about the bins.'], ['Fancy a pint later?', 'Go on then.'], ['It’s meant to rain.', 'It’s always meant to rain.'], ['Prices these days!', 'Criminal.']];
 
 /* gun AI */
 /* ---- NPCs with guns keep their distance and shoot ---- */
@@ -8194,7 +8299,7 @@ const Cars = {
         box(cx + cl2 / 2 - 20, 0, cl + bh + ch + 3, cl2 * 0.78, W * 0.92, 6, body);
         if (T.amb) { for (const lz of [cl + 40, cl + bh + 40]) box(-40, 0, lz, L * 0.62, W + 2, 22, hexc('#2a8a3a')); for (const ly of [-W / 3, W / 3]) box(L / 2 - 120, ly, T.H + 6, 20, 24, 12, hexc(R3.time % 0.5 < 0.25 ? '#3a6bff' : '#10204a'), EXT(255, 230)); }
         if (T.ice) { const p = P(-L / 4, 0, T.H + 40); INST.coneAB(p[0], p[1], p[2] - 40, p[0], p[1], p[2] + 40, 24, hexc('#d9a85a')); INST.sphere(p[0], p[1], p[2] + 52, 30, hexc('#fdf3e1')); box(0, 0, cl + bh + 30, L * 0.5, W + 2, 30, hexc('#f4a0c0')); }
-        if (T.type === 'van' || T.name === 'White Van') box(-30, W / 2 + 1, cl + bh + 40, 120, 2, 40, hexc('#d0d0d0'));
+        if (T.type === 'van' || T.was === 'White Van') box(-30, W / 2 + 1, cl + bh + 40, 120, 2, 40, hexc('#d0d0d0'));
       } else if (T.float) {
         box(L / 2 - 70, 0, cl + bh + 55, 80, W * 0.9, 110, glass); box(L / 2 - 70, 0, cl + bh + 113, 90, W * 0.95, 8, body);
         for (let k = 0; k < 6; k++) { const lx = -L / 2 + 40 + (k % 3) * 70, ly = (k < 3 ? -1 : 1) * 40; box(lx, ly, cl + bh + 22, 60, 60, 44, hexc('#2a4a8a')); for (let b = 0; b < 4; b++) { const p = P(lx + (b % 2 - 0.5) * 24, ly + (Math.floor(b / 2) - 0.5) * 24, cl + bh + 60); INST.cylAB(p[0], p[1], p[2] - 14, p[0], p[1], p[2] + 14, 6, hexc('#f8f8f4')); } }
@@ -9846,7 +9951,7 @@ const Garage = {
   msg(t, ok) { const el = $('#grMsg'); el.textContent = t; el.className = 'cs-msg' + (ok === true ? ' good' : ok === false ? ' bad' : ''); },
   render() {
     const types = Object.keys(CAR_TYPES).filter((t) => t !== 'wreck');
-    $('#grList').innerHTML = types.map((t) => `<button type="button" class="tbx ${t === this.sel ? 'on' : ''}" data-gt="${t}">${CAR_TYPES[t].name}${this.recs[t] ? ' ★' : ''}</button>`).join('');
+    $('#grList').innerHTML = types.map((t) => `<button type="button" class="tbx ${t === this.sel ? 'on' : ''}" data-gt="${t}">${JUAN.car(t)}${this.recs[t] ? ' ★' : ''}</button>`).join('');
     const r = this.recs[this.sel], u = Models.user[this.sel];
     $('#grCur').textContent = r ? `${CAR_TYPES[this.sel].name}: your model ${r.raw.name} (${Math.round(u ? u.tris : 0).toLocaleString()} triangles), turned ${(r.rot || 0) * 90}°, ${r.zup ? 'Z' : 'Y'} up` : `${CAR_TYPES[this.sel].name}: built-in model`;
     for (const id of ['grTurn', 'grUp', 'grDel']) $('#' + id).disabled = !r;
@@ -11478,25 +11583,25 @@ const S = {
 const QDEFS = [
   {
     id: 'chips', title: 'Chips for Doris', giver: 'doris', req: [], blurb: 'Your new neighbour fancies a chippy tea.',
-    intro: [['Doris', 'Ooh! You must be the new lodger at number 42. Gaius, is it? Gary. I’ll call you Gary.'], ['Doris', 'You look famished, love. And cold. Is that a skirt? Never mind. Pop to The Codfather and get us both some chips. Here’s a fiver.'], ['Gary', 'I am a gladiator of Rome.'], ['Doris', 'Lovely. Salt and vinegar on mine.']],
+    intro: [['Doris', 'Ooh! You must be the new lodger at number 42. Gaius, is it? Gary. I’ll call you Gary.'], ['Doris', 'You look famished, love. And cold. Is that a skirt? Never mind. Pop to Juan’s and get us both some chips. Here’s a fiver.'], ['Gary', 'I am a gladiator of Rome.'], ['Doris', 'Lovely. Salt and vinegar on mine.']],
     start() { Game.addQuid(5, false); },
     steps: [
-      S.go('Walk to The Codfather chippy at the end of the street', 'chippy', 380, { foot: true }),
+      S.go('Walk to Juan’s chippy at the end of the street', 'chippy', 380, { foot: true }),
       S.use('Buy two portions of chips', 'chippy', 'Buy chips (£4)', (q) => { if (Game.quid < 4) { UI.toast('You need £4. Doris gave you a fiver, remember?'); return false; } Game.addQuid(-4); UI.toast('Two portions of chips, wrapped in yesterday’s Gazette.'); return true; }),
       S.kill('Two lads want your chips. Defend them!', () => { const c = Q.pos('chippy'); const a = makeNPC('lad', c.x - 700, c.y + 250, { mode: 'fight', foe: Game.player, name: 'Kyle', easy: true, hpMul: 0.6, weapon: null }); const b = makeNPC('lad', c.x - 900, c.y + 50, { mode: 'fight', foe: Game.player, name: 'Jordan', easy: true, hpMul: 0.6, weapon: null }); Game.fighters.push(a, b); FX.bubble(a, 'Oi! Give us a chip!', 2.5); setTimeout(() => FX.bubble(b, 'Bruv, he’s wearing a skirt!', 2.5), 1200); if (Settings.tips) UI.toast(Input.touch ? 'Right stick swings. Grip to hold tight. Whip it across them, fast.' : 'Press R (or hold left mouse) to raise your sword. Then move the mouse quickly across them.', 5); return [a, b]; }),
-      S.talk('Take the chips back to Doris', 'doris', [['Doris', 'Ooh, still warm! And you’ve got a bit of blood on you. Kids, was it? Little sods.'], ['Doris', 'You’re handy with that sword. Big Ron at the Rose & Crown is always after a strong lad. Go and say hello.']]),
+      S.talk('Take the chips back to Doris', 'doris', [['Doris', 'Ooh, still warm! And you’ve got a bit of blood on you. Kids, was it? Little sods.'], ['Doris', 'You’re handy with that sword. Big Ron at Juan’s is always after a strong lad. Go and say hello.']]),
     ],
     reward: { quid: 20, xp: 140 },
   },
   {
     id: 'lastorders', title: 'Last Orders', giver: 'ron', req: ['chips'], blurb: 'The brewery has let Big Ron down.',
-    intro: [['Big Ron', 'You’re the gladiator? Good. The brewery’s let me down and the regulars are getting twitchy.'], ['Big Ron', 'Take my van up to Muddleton Ales on Factory Road, get a barrel and bring it back. Four minutes, or there’ll be a riot. An actual riot.'], ['Big Ron', 'Don’t scratch the van.']],
-    start(q) { const pub = Q.pos('pub'); const c = Cars.add('van', pub.x - 900, pub.y + 330, Math.PI, { mode: 'parked', col: '#f2f2f0' }); c.quest = true; c.questName = 'Ron’s van'; q.data.van = c; },
+    intro: [['Big Ron', 'You’re the gladiator? Good. The brewery’s let me down and the regulars are getting twitchy.'], ['Big Ron', 'Take my van up to Juan’s on Factory Road, get a barrel and bring it back. Four minutes, or there’ll be a riot. An actual riot.'], ['Big Ron', 'Don’t scratch the van.']],
+    start(q) { const pub = Q.pos('pub'); const c = Cars.add('van', pub.x - 900, pub.y + 330, Math.PI, { mode: 'parked', col: '#f2f2f0' }); c.quest = true; c.questName = 'Juan'; q.data.van = c; },
     steps: [
       { text: 'Get in Ron’s van', target: (q) => q.data.van, update: (q) => Game.player.inCar === q.data.van },
       { text: 'Drive to the brewery on Factory Road', timer: 240, target: () => Q.pos('brewery'), update: (q) => Game.player.inCar === q.data.van && Q.near('brewery', 900) },
       { text: 'Stop in the loading bay and wait', target: () => Q.pos('brewery'), start(q) { q.data.load = 0; }, update(q, dt) { const c = q.data.van; if (Game.player.inCar === c && Q.near('brewery', 1200) && Math.abs(c.speed) < 60) { q.data.load += dt; UI.progress('Loading the barrel', q.data.load / 3); } return q.data.load >= 3; }, end() { UI.progress(null); rawSfx('thud', 1); UI.toast('A barrel of Muddleton Mild thumps into the back.'); } },
-      { text: 'Get the barrel back to the Rose & Crown', target: () => Q.pos('pub'), update: (q) => Game.player.inCar === q.data.van && Q.near('pub', 1000) },
+      { text: 'Get the barrel back to Juan’s', target: () => Q.pos('pub'), update: (q) => Game.player.inCar === q.data.van && Q.near('pub', 1000) },
       S.talk('Tell Big Ron his beer’s here', 'ron', [['Big Ron', 'You absolute legend. The regulars have stopped growling.'], ['Big Ron', 'Tell you what. Come back any night for Fight Night out the front. Locals pay good money to watch someone get battered.']]),
     ],
     fail(q) { const c = q.data.van; if (!c || c.burnt || c.sunk || c.tipped || !Cars.list.includes(c)) return 'Ron’s van is ruined.'; return null; },
@@ -11523,15 +11628,15 @@ const QDEFS = [
     reward: { quid: 60, xp: 260, card: true, item: 'sticks' },
   },
   {
-    id: 'dave', title: 'Dodgy Dave’s Motors', giver: 'dave', req: ['lastorders'], blurb: 'Dave has a customer for a very specific car.',
-    intro: [['Dave', 'Alright, chief. Customer wants a red Plucky Trotter. Three wheels. Iconic.'], ['Dave', 'There’s one parked on Oak Avenue in Elmwood. Bring it here. Gently. They tip over if you look at them funny.'], ['Gary', 'Is it yours?'], ['Dave', 'It will be.']],
-    start(q) { const r = RD('Oak Avenue'); const c = Cars.add('trotter', 26000, r.y0 + r.cw / 2 - 110, Math.PI, { mode: 'parked', col: '#c8102e' }); c.quest = true; c.questName = 'The red Trotter'; q.data.car = c; },
+    id: 'dave', title: 'Juan', giver: 'dave', req: ['lastorders'], blurb: 'Dave has a customer for a very specific car.',
+    intro: [['Dave', 'Alright, chief. Customer wants a red Juan. Three wheels. Iconic.'], ['Dave', 'There’s one parked on Oak Avenue in Elmwood. Bring it here. Gently. They tip over if you look at them funny.'], ['Gary', 'Is it yours?'], ['Dave', 'It will be.']],
+    start(q) { const r = RD('Oak Avenue'); const c = Cars.add('trotter', 26000, r.y0 + r.cw / 2 - 110, Math.PI, { mode: 'parked', col: '#c8102e' }); c.quest = true; c.questName = 'red Juan'; q.data.car = c; },
     steps: [
-      { text: 'Nick the red Plucky Trotter on Oak Avenue', target: (q) => q.data.car, update: (q) => Game.player.inCar === q.data.car, end() { Game.crime(Game.player, 1.5, Game.player.x, Game.player.y, true); UI.toast('A curtain twitches. Someone’s on the phone to the police.'); } },
+      { text: 'Nick the red Juan on Oak Avenue', target: (q) => q.data.car, update: (q) => Game.player.inCar === q.data.car, end() { Game.crime(Game.player, 1.5, Game.player.x, Game.player.y, true); UI.toast('A curtain twitches. Someone’s on the phone to the police.'); } },
       { text: 'Deliver it to Dave’s forecourt in one piece', target: () => Q.pos('dave'), update: (q) => Game.player.inCar === q.data.car && Q.near('dave', 700) && Math.abs(q.data.car.speed) < 150 },
       S.talk('Collect your fee from Dave', 'dave', [['Dave', 'Lovely jubbly. Not a scratch. Well, some scratches. Within tolerance.'], ['Dave', 'Any time you need the old bill off your back, bring a motor in. Respray, no questions. Thirty quid.']]),
     ],
-    fail(q) { const c = q.data.car; if (!c || c.tipped || c.burnt || c.sunk || c.hp < 25 || !Cars.list.includes(c)) return 'The Trotter is wrecked. Dave is not happy.'; return null; },
+    fail(q) { const c = q.data.car; if (!c || c.tipped || c.burnt || c.sunk || c.hp < 25 || !Cars.list.includes(c)) return 'Juan is wrecked. Dave is not happy.'; return null; },
     reward: { quid: 90, xp: 260, unlock: 'respray' },
   },
   {
@@ -11545,11 +11650,11 @@ const QDEFS = [
   },
   {
     id: 'druid', title: 'Druid Business', giver: 'merlyn', req: ['lastorders', 'swan', 'morris'], blurb: 'The stones might send you home.',
-    intro: [['Merlyn', 'Gaius of Rome. The stones told me you would come.'], ['Gary', 'Can they send me home?'], ['Merlyn', 'At the right moment. But the stones are hungry. Bring a pasty from Pasty Palace and a bottle of sea water from the end of the pier.'], ['Merlyn', 'The stones are very specific about the pasty.']],
+    intro: [['Merlyn', 'Gaius of Rome. The stones told me you would come.'], ['Gary', 'Can they send me home?'], ['Merlyn', 'At the right moment. But the stones are hungry. Bring a pasty from Juan’s and a bottle of sea water from the end of the pier.'], ['Merlyn', 'The stones are very specific about the pasty.']],
     steps: [
-      S.use('Buy the sacred pasty at Pasty Palace', 'pasty', 'Buy the sacred pasty (£3)', () => { if (Game.quid < 3) { UI.toast('You need £3.'); return false; } Game.addQuid(-3); UI.toast('One steak pasty. Sacred, apparently.'); return true; }),
+      S.use('Buy the sacred pasty at Juan’s', 'pasty', 'Buy the sacred pasty (£3)', () => { if (Game.quid < 3) { UI.toast('You need £3.'); return false; } Game.addQuid(-3); UI.toast('One steak pasty. Sacred, apparently.'); return true; }),
       S.use('Fill a bottle with sea water at the end of the pier', 'pier_end', 'Fill a bottle with sea water', () => { rawSfx('slurp', 1); UI.toast('A bottle of genuine Muddleton sea water. It has bits in.'); return true; }, 450),
-      S.talk('Take the offerings to Merlyn at the stones', 'merlyn', [['Merlyn', 'The pasty... yes. The water... has bits in. Perfect.'], ['Merlyn', 'Alas. The stones need planning permission. Everything does, in Muddleton. Only the Council’s stamp will do.'], ['Merlyn', 'Take this sickle. You will need it at the Town Hall.']]),
+      S.talk('Take the offerings to Merlyn at the stones', 'merlyn', [['Merlyn', 'The pasty... yes. The water... has bits in. Perfect.'], ['Merlyn', 'Alas. The stones need planning permission. Everything does, in Muddleton. Only the Council’s stamp will do.'], ['Merlyn', 'Take this Juan. You will need it at the Town Hall.']]),
     ],
     reward: { quid: 30, xp: 300, item: 'sickle' },
   },
@@ -11560,7 +11665,7 @@ const QDEFS = [
       { text: 'Get five people to sign the petition', start(q) { q.data.signers = ['doris', 'geoff', 'crier', 'vicar', 'wobbly']; q.data.signed = []; }, target(q) { const p = Q.pp(); let best = null, bd = 1e18; for (const id of q.data.signers) { if (q.data.signed.includes(id)) continue; const n = Q.pos(id); if (!n) continue; const d = len2(n.x - p.x, n.y - p.y); if (d < bd) { bd = d; best = n; } } return best; }, talkAny: true, update: (q) => q.data.signed.length >= 5 },
       S.go('March on the Town Hall', 'townhall', 900),
       S.kill('Fight through the Council', () => { const t = Q.pos('townhall'); const list = []; for (let i = 0; i < 4; i++) list.push(makeNPC('enforcer', t.x + (i - 1.5) * 300, t.y + 500, { mode: 'fight', foe: Game.player, level: Game.level })); const boss = makeNPC('council', t.x, t.y + 150, { mode: 'fight', foe: Game.player, level: Game.level }); list.push(boss); Game.fighters.push(...list); FX.bubble(boss, 'Planning permission DENIED!', 3); return list; }, { boss: true }),
-      { text: 'Pick up the Rubber Stamp of Doom', start(q) { const t = Q.pos('townhall'); q.data.stamp = Items.place('stamp', t.x, t.y + 300, 0.4, { glint: true, keep: true }); }, target: (q) => q.data.stamp, update: (q) => !Items.list.includes(q.data.stamp) },
+      { text: 'Pick up the Juan of Doom', start(q) { const t = Q.pos('townhall'); q.data.stamp = Items.place('stamp', t.x, t.y + 300, 0.4, { glint: true, keep: true }); }, target: (q) => q.data.stamp, update: (q) => !Items.list.includes(q.data.stamp) },
       S.talk('Bring the stamp to Merlyn at the stones', 'merlyn', [['Merlyn', 'STAMPED. Approved. The stones accept it. The portal opens...'], ['Merlyn', 'Step through, Gaius, and you will be home in Rome.'], ['Gary', '...'], ['Gary', 'Is there a chippy in Rome?'], ['Merlyn', 'No.'], ['Gary', 'Then I’m staying.']]),
     ],
     reward: { quid: 200, xp: 600, ending: true },
@@ -11704,7 +11809,7 @@ const Quests = {
       ron: ['What’ll it be?', 'No fighting in the pub. Outside is fine.', 'My stool? Hands off.'],
       geoff: ['Keep off the grass. Not you. Everyone else.', 'Ducks are back. Good ducks.', 'There’s a sword in a stone on the island. Nobody can shift it. Need to be a proper hero, I reckon. Level six at least.'],
       crier: ['OYEZ! Nothing to report!', 'OYEZ! The bins are on Thursday!', 'OYEZ! A man in a skirt is loose in the town! ...Oh. Hello.'],
-      dave: ['Cash only.', 'No refunds. No questions. No paperwork.', 'Got a nice Mundane round the back. Barely stolen.'],
+      dave: ['Cash only.', 'No refunds. No questions. No paperwork.', 'Got a nice Juan round the back. Barely stolen.'],
       merlyn: ['The stones hum at midnight.', 'Have you tried turning yourself off and on again? The stones recommend it.', 'Ley lines run right under the chippy. That explains a lot.'],
       pauline: ['I’m watching you.', 'NOTES. I have NOTES.', 'Move along.'],
       vicar: ['Bless you, my son. Do you need a tea?', 'Choir practice is Tuesdays. We need a bass.', 'Turn the other cheek. Or the other buttock, in that skirt.'],
@@ -11758,7 +11863,7 @@ const SHOP_ITEMS = {
   bakery: [['pasty', 'Steak pasty', 3, { heal: 30, stam: 20 }], ['roll', 'Sausage roll', 2, { heal: 20 }], ['w:baguette', 'Stale baguette', 3], ['cake', 'Iced bun', 2, { heal: 12, stam: 30 }]],
   pawn: [['w:revolver', 'Service Revolver (no questions asked)', 250], ['w:smg', 'Machine Pistol (definitely legal)', 600], ['w:gladius', 'Gladius (pre-owned)', 60], ['w:spear', 'Pilum', 80], ['w:trident', 'Trident', 90], ['w:lollipop', 'Lollipop sign (confiscated)', 70], ['w:claymore', 'Grandad’s Claymore', 150], ['shield', 'Bin lid (shield)', 40]],
   chemist: [['plasters', 'Plasters', 5, { bleed: 0 }], ['pills', 'Paracetamol', 12, { heal: 45 }], ['tonic', 'Tonic wine', 8, { heal: 20, stam: 80, gobby: 30 }]],
-  sports: [['w:cricket', 'Cricket bat', 35], ['w:nineiron', 'Nine iron', 40], ['pop', 'Sports drink', 3, { stam: 100, speed: 60 }]],
+  sports: [['w:cricket', 'Cricket bat', 35], ['w:nineiron', 'Nine iron', 40], ['pop', 'Juan drink', 3, { stam: 100, speed: 60 }]],
   diy: [['w:rake', 'Garden rake', 20], ['w:spade', 'Spade', 25], ['w:broom', 'Broom', 10], ['w:gnome', 'Garden gnome', 20], ['w:pitchfork', 'Pitchfork', 30]],
   pound: [['w:brolly', 'Brolly', 1], ['w:pan', 'Frying pan', 1], ['w:cone', 'Traffic cone (souvenir)', 1], ['w:ticket', 'Ticket machine (broken)', 1], ['w:cane', 'Walking stick', 1]],
   cafe: [['tea', 'Cup of tea', 2, { heal: 15, stam: 45, bleed: 0.5 }], ['fryup', 'Full English', 8, { heal: 60, stam: 40 }], ['cake', 'Victoria sponge', 3, { heal: 15, stam: 20 }]],
@@ -11773,7 +11878,7 @@ const SHOP_ITEMS = {
 const SHOP_BY_NAME = { 'Kebabylon': 'kebab', 'Abra-Kebabra': 'kebab', 'Brew-ha-ha Cafe': 'cafe', 'The Greasy Spoon': 'cafe', 'Cod Almighty Fish Bar': 'chippy', 'Pie in the Sky': 'bakery', 'Bread Pitt Bakery': 'bakery', 'Pound Pantry': 'pound', 'Booze Express': 'corner', 'Plaice to Be': 'chippy', 'Cod Almighty': 'chippy' };
 const Shops = {
   cur: null,
-  typeOf(s) { return s.type !== 'generic' ? s.type : SHOP_BY_NAME[s.name] || 'generic'; },
+  typeOf(s) { return s.type !== 'generic' ? s.type : SHOP_BY_NAME[s.was || s.name] || 'generic'; },
   open(s) {
     const t = this.typeOf(s);
     if (t === 'generic') { UI.toast(`${s.name}: ${pick(['Closed for lunch. Back in 5 minutes (since 1994).', 'We don’t serve gladiators.', 'Ring the bell. Nobody comes.', 'Card machine’s broken. Cash only. We don’t want your cash.', 'Closing down sale! Everything must go! (Nothing is for sale.)'])}`, 3); return; }
@@ -11879,7 +11984,7 @@ const Brawl = {
     const pub = Q.shop('pub'); this.centre = { x: pub.x - 1000, y: pub.y + 360 };
     this.on = true; this.quick = !!quick; this.wave = 0; this.state = 'intro'; this.t = 2.4; this.toSpawn = []; this.foes = []; this.earned = 0;
     Game.queueMode = false; Game.hype = 0; Game.hypeThrown = {};
-    UI.banner('Fight Night', 'Outside the Rose & Crown. Stay on the street. The neighbours are watching.', 2.6);
+    UI.banner('Fight Night', 'Outside Juan’s. Stay on the street. The neighbours are watching.', 2.6);
     Music.setContext('fight'); Game.setWanted(0);
   },
   pool(n) { const p = ['warden', 'gent']; if (n >= 2) p.push('postie', 'lad'); if (n >= 3) p.push('binman'); if (n >= 4) p.push('lollipop'); if (n >= 6) p.push('morris', 'fan'); if (n >= 7) p.push('milkman', 'gent'); return p; },
@@ -12012,7 +12117,7 @@ const CARDS = [
   { id: 'w_spear', name: 'Pilum', r: 'rare', weapon: 'spear', txt: 'Long reach and nasty stabs. Try half-sword.', fl: 'From home. Smells of olives.' },
   { id: 'w_claymore', name: 'Grandad’s Claymore', r: 'epic', weapon: 'claymore', txt: 'Big, slow, terrifying cuts.', fl: 'Was above the fireplace. Now it isn’t.' },
   { id: 'w_pan', name: 'Frying Pan', r: 'common', weapon: 'pan', txt: 'Short, and head hits daze for ages.', fl: 'BONK.' },
-  { id: 'w_haddock', name: 'Battered Haddock', r: 'common', weapon: 'haddock', txt: 'Slappy and surprisingly dazing.', fl: 'Fresh from the Codfather.' },
+  { id: 'w_haddock', name: 'Battered Haddock', r: 'common', weapon: 'haddock', txt: 'Slappy and surprisingly dazing.', fl: 'Fresh from Juan.' },
   { id: 'w_nineiron', name: 'Nine Iron', r: 'common', weapon: 'nineiron', txt: 'Long, quick, deeply satisfying.', fl: 'Fore!' },
   { id: 'w_rake', name: 'Garden Rake', r: 'common', weapon: 'rake', txt: 'Leg hits knock people over.', fl: 'Mind where you step.' },
   { id: 'w_trident', name: 'Trident', r: 'rare', weapon: 'trident', txt: 'Three points of argument.', fl: 'Somebody left it on the night bus.' },
@@ -13062,7 +13167,7 @@ const Game = {
     if (!p.upright) return;
     const out = [];
     Quests.interactions(p, out);
-    for (const s of MAP.shops) { const d = len2(s.x - p.x, s.y - p.y); if (d < 230 && Math.abs(World.height(s.x, s.y) - p.bz) < 100) out.push({ x: s.x, y: s.y, d: d + 20, label: s.type === 'police' ? 'Police front desk' : s.type === 'hospital' ? 'A&E reception' : s.type === 'garage' ? 'Dodgy Dave’s workshop' : `Go into ${s.name}`, fn: () => Shops.open(s) }); }
+    for (const s of MAP.shops) { const d = len2(s.x - p.x, s.y - p.y); if (d < 230 && Math.abs(World.height(s.x, s.y) - p.bz) < 100) out.push({ x: s.x, y: s.y, d: d + 20, label: s.type === 'police' ? 'Police front desk' : s.type === 'hospital' ? 'A&E reception' : s.type === 'garage' ? 'Juan’s workshop' : `Go into ${s.name}`, fn: () => Shops.open(s) }); }
     if (Home.door) { const d = len2(Home.door.x - p.x, Home.door.y - p.y); if (d < 220) out.push({ x: Home.door.x, y: Home.door.y, d, label: 'Number 42: rest until morning (saves)', fn: () => this.rest() }); }
     const it = Items.nearestWeapon(p.x, p.y, 120, p.bz);
     if (it) {
@@ -13086,7 +13191,7 @@ const Game = {
   excalibur(it) {
     if (this.level < 6) { UI.toast(`It won’t budge. The stone thinks you aren’t worthy yet (level 6 needed, you’re level ${this.level}).`, 3.2); rawSfx('raspberry', 0.7); return; }
     it.stone = false; it.keep = false; Quests.flags.excalibur = true; this.player.tryPickup(); Cam.shake(0.6); sfx('uiQuest'); sfx('voCrowd');
-    UI.banner('Excalibur', 'The sword slides out of the stone. It’s slightly rusty. It’s still Excalibur.', 3); this.save();
+    UI.banner('Excalibur', 'The sword slides out of the stone. It’s slightly rusty. It’s still Juan.', 3); this.save();
   },
   /* ---- cars ---- */
   enterCar(c) {
@@ -13563,7 +13668,7 @@ Scene.overlay = function (o, dt) {
 /* ================= Sandbox: spawn anything, switch the rules off ================= */
 const SB_SPOTS = [
   ['Average British Street', () => Home.door ? [Home.door.x, Home.door.y + 300] : [60000, 77000]],
-  ['The horse on the pier', () => [70000, 102300]], ['Seafront', () => [64000, 94500]], ['Town centre', () => { const s = Q.shop('pub'); return s ? [s.x - 600, s.y + 400] : [60000, 60000]; }],
+  ['Juan', () => [70000, 102300]], ['Seafront', () => [64000, 94500]], ['Town centre', () => { const s = Q.shop('pub'); return s ? [s.x - 600, s.y + 400] : [60000, 60000]; }],
   ['RAF Muddleton apron', () => [165000, 30000]], ['End of the runway', () => [186200, 82000]], ['Naval dock', () => [170600, 99000]], ['Muddleton Moor', () => [40000, 4000]],
 ];
 /* sandbox money: a bottomless wallet that spending never touches */
@@ -13593,7 +13698,7 @@ const Sandbox = {
   },
   close() { if (!this.open) return; this.open = false; $('#toybox').classList.remove('on'); if (Game.mode === 'toybox') Game.setMode('play'); },
   render() {
-    const S = Game.sandbox, nm = (t) => CAR_TYPES[t].name;
+    const S = Game.sandbox, nm = (t) => JUAN.car(t);
     const cars = Object.keys(CAR_TYPES).filter((t) => !CAR_TYPES[t].kind && t !== 'wreck'), boats = Object.keys(CAR_TYPES).filter((t) => CAR_TYPES[t].kind === 'boat'), jets = Object.keys(CAR_TYPES).filter((t) => CAR_TYPES[t].kind === 'jet');
     const guns = Object.keys(WEAPONS).filter((k) => WEAPONS[k].gun), blades = Object.keys(WEAPONS).filter((k) => !WEAPONS[k].gun && WEAPONS[k].name && !WEAPONS[k].junk).slice(0, 14);
     const b = (act, v, label) => `<button type="button" class="tbx" data-tb="${act}" data-v="${v}">${label}</button>`;
@@ -13602,8 +13707,8 @@ const Sandbox = {
       <h3>Cars</h3><div class="tbr">${cars.map((t) => b('car', t, nm(t))).join('')}</div>
       <h3>Boats and warships</h3><div class="tbr">${boats.map((t) => b('car', t, nm(t) + (CAR_TYPES[t].flag ? ` <small>${CAR_TYPES[t].flag}</small>` : ''))).join('')}</div>
       <h3>Aircraft</h3><div class="tbr">${jets.map((t) => b('car', t, nm(t) + (CAR_TYPES[t].flag ? ` <small>${CAR_TYPES[t].flag}</small>` : ''))).join('')}</div>
-      <h3>Guns</h3><div class="tbr">${guns.map((k) => b('wpn', k, WEAPONS[k].name)).join('')}</div>
-      <h3>Swords and things</h3><div class="tbr">${blades.map((k) => b('wpn', k, WEAPONS[k].name)).join('')}</div>
+      <h3>Guns</h3><div class="tbr">${guns.map((k) => b('wpn', k, JUAN.wpn(k))).join('')}</div>
+      <h3>Swords and things</h3><div class="tbr">${blades.map((k) => b('wpn', k, JUAN.wpn(k))).join('')}</div>
       <h3>People</h3><div class="tbr">${b('npc', 'civ', 'Locals ×5')}${b('npc', 'thug', 'Angry lads ×3')}${b('npc', 'soldier', 'Soldiers ×3')}${b('npc', 'bobby', 'Police ×3')}${b('npc', 'boss', 'A boss')}</div>
       <h3>World</h3><div class="tbr">${b('time', 7, 'Morning')}${b('time', 13, 'Afternoon')}${b('time', 19.5, 'Sunset')}${b('time', 23, 'Night')}${b('rain', 1, 'Rain')}${b('rain', 0, 'Dry')}${b('stars', 3, '3 stars')}${b('stars', 6, '6 stars')}${b('stars', 0, 'Clear stars')}${b('clear', 0, 'Clear what I spawned')}</div>
       <h3>Go to</h3><div class="tbr">${SB_SPOTS.map(([n], i) => b('tp', i, n)).join('')}</div>
@@ -14094,12 +14199,12 @@ const Input = {
 /* ================= DOM UI: menus, HUD, minimap, map, dialogue, shops ================= */
 const IC_PLAY = '<svg viewBox="0 0 16 16"><path d="M4 2l10 6-10 6z"/></svg>';
 const IC_X = '<svg viewBox="0 0 16 16"><path d="M3 4.4L4.4 3 8 6.6 11.6 3 13 4.4 9.4 8 13 11.6 11.6 13 8 9.4 4.4 13 3 11.6 6.6 8z"/></svg>';
-const PAUSE_TIPS = ['The kettle’s on. Take your time.', 'Tip: there’s a piano in Market Square. People tip, if you’re any good.', 'Tip: hit their weapon hard while they hold it loosely and they drop it.', 'Tip: a whipped sword tip hits far harder than a poke.', 'Tip: let go of grip between swings to get your breath back.', 'Tip: blood is slippery. So are puddles. So is everything, really.', 'Tip: a respray at Dodgy Dave’s gets the police off your back. So does paying a fine.', 'Tip: black cabs pay. Hop in one and press E.', 'Tip: taunting gives a damage boost, and leaves you wide open.', 'Tip: there’s a sword in a stone on the boating lake island.', 'Tip: you can rest at number 42 to heal and save.'];
+const PAUSE_TIPS = ['The kettle’s on. Take your time.', 'Tip: there’s a piano in Market Square. People tip, if you’re any good.', 'Tip: hit their weapon hard while they hold it loosely and they drop it.', 'Tip: a whipped sword tip hits far harder than a poke.', 'Tip: let go of grip between swings to get your breath back.', 'Tip: blood is slippery. So are puddles. So is everything, really.', 'Tip: a respray at Juan’s gets the police off your back. So does paying a fine.', 'Tip: black cabs pay. Hop in one and press E.', 'Tip: taunting gives a damage boost, and leaves you wide open.', 'Tip: there’s a sword in a stone on the boating lake island.', 'Tip: you can rest at number 42 to heal and save.'];
 const SL_TABS = [['music', 'Soundtrack'], ['ui', 'Menu sounds'], ['hit', 'Hits and cars'], ['death', 'Deaths'], ['voice', 'Voices'], ['lib', 'Your uploads']];
 const MIX = [['master', 'Master'], ['music', 'Music'], ['sfx', 'Hits, cars, deaths'], ['ui', 'Menu sounds'], ['voice', 'Voices and crowd'], ['rain', 'Rain']];
 const HYPE_LEVELS = [[0, 'Curtains twitching'], [20, 'Neighbours peering'], [45, 'Phones out'], [70, 'Proper crowd'], [90, 'Talk of the town']];
 const NURSE_LINES = ['A nurse put a plaster on it and told you to stop being silly.', 'They glued the bits back on. Mostly in the right places.', 'Four hours in the waiting room, then a paracetamol. Classic.', 'The doctor said you were lucky. You did not feel lucky.'];
-const SHOP_HELLO = { chippy: 'Salt and vinegar on everything, love?', pub: 'What can I get you? No swords on the bar.', corner: 'Open all hours. Mostly.', bakery: 'Fresh this morning. Or yesterday morning.', pawn: 'Pre-loved weapons. No questions asked.', chemist: 'For cuts, bruises and missing bits.', sports: 'Sports equipment. For sport. Obviously.', diy: 'Everything for the garden. And the garden wars.', pound: 'Everything a quid! Some things 10p.', cafe: 'Sit anywhere. Not there.', icecream: 'It’s never too cold for a 99.', kebab: 'Chilli sauce? Garlic? Both? Both.', hospital: 'Take a ticket. Your number is 4,000.', police: 'Have you come to hand yourself in?', garage: 'Dave wipes his hands on a rag that makes them dirtier.', arcade: 'Bleeps, bloops and the smell of chips.' };
+const SHOP_HELLO = { chippy: 'Salt and vinegar on everything, love?', pub: 'What can I get you? No swords on the bar.', corner: 'Open all hours. Mostly.', bakery: 'Fresh this morning. Or yesterday morning.', pawn: 'Pre-loved weapons. No questions asked.', chemist: 'For cuts, bruises and missing bits.', sports: 'Juan equipment. For Juan. Obviously.', diy: 'Everything for the garden. And the garden wars.', pound: 'Everything a quid! Some things 10p.', cafe: 'Sit anywhere. Not there.', icecream: 'It’s never too cold for a 99.', kebab: 'Chilli sauce? Garlic? Both? Both.', hospital: 'Take a ticket. Your number is 4,000.', police: 'Have you come to hand yourself in?', garage: 'Dave wipes his hands on a rag that makes them dirtier.', arcade: 'Bleeps, bloops and the smell of chips.' };
 const wallet = () => (Game.sandbox ? '∞' : fmtQ(Game.quid));
 const fmtQ = (v) => (v > 0 && v < 1 ? Math.round(v * 100) + 'p' : '£' + (Math.round(v * 100) % 100 ? v.toFixed(2) : Math.round(v)));
 const fmtT = (s) => `${Math.floor(Math.max(0, s) / 60)}:${String(Math.floor(Math.max(0, s) % 60)).padStart(2, '0')}`;
@@ -14227,12 +14332,12 @@ const UI = {
     h += '<h3>Odd jobs</h3>';
     h += `<div class="q"><b>Taxi</b><p>Get in any black cab and press E. Del hangs about by the taxi rank.</p></div>`;
     h += `<div class="q"><b>Ice cream round</b><p>Mr Wobbly lends his van out on the prom. Drive it and press E.</p></div>`;
-    h += `<div class="q${Quests.flags.brawl ? '' : ' done'}"><b>Fight Night</b><p>${Quests.flags.brawl ? 'Talk to Big Ron outside the Rose & Crown to start waves of locals.' : 'Big Ron will offer it once you’ve helped him out.'}${Brawl.best ? ` Your best: wave ${Brawl.best}.` : ''}</p></div>`;
-    h += `<div class="q"><b>The Golden Pier Horse</b><p>Tea, cake and Juan, at the end of the pier. He likes carrots.</p></div>`;
+    h += `<div class="q${Quests.flags.brawl ? '' : ' done'}"><b>Fight Night</b><p>${Quests.flags.brawl ? 'Talk to Big Ron outside Juan’s to start waves of locals.' : 'Big Ron will offer it once you’ve helped him out.'}${Brawl.best ? ` Your best: wave ${Brawl.best}.` : ''}</p></div>`;
+    h += `<div class="q"><b>Juan</b><p>Tea, cake and the horse himself, at the end of the pier. He likes carrots.</p></div>`;
     h += `<div class="q"><b>RAF Muddleton</b><p>East of town, past Eastgate. Fighter jets on the apron, a warship at the naval jetty. Trespassers will be shot. Nicking one means five stars.</p></div>`;
     h += '<h3>Collectables</h3>';
-    h += `<div class="q"><b>Garden gnomes: ${Quests.gnomes.length} of ${GNOMES.length}</b><p>${Quests.gnomes.length >= GNOMES.length ? 'All found. You are the Gnome King.' : 'They glint. Try the park, the pier, the stones and the football pitch.'}</p></div>`;
-    h += `<div class="q${Quests.flags.excalibur ? ' done' : ''}"><b>The sword in the stone</b><p>${Quests.flags.excalibur ? 'Excalibur is yours. Slightly rusty.' : `On the island in the boating lake. It wants a proper hero: level 6 (you’re level ${Game.level}).`}</p></div>`;
+    h += `<div class="q"><b>Garden gnomes: ${Quests.gnomes.length} of ${GNOMES.length}</b><p>${Quests.gnomes.length >= GNOMES.length ? 'All found. You are the Gnome King.' : 'They glint. Try the park, the pier, the stones and the Juan pitch.'}</p></div>`;
+    h += `<div class="q${Quests.flags.excalibur ? ' done' : ''}"><b>The sword in the stone</b><p>${Quests.flags.excalibur ? 'Juan is yours. Slightly rusty.' : `On the island in the boating lake. It wants a proper hero: level 6 (you’re level ${Game.level}).`}</p></div>`;
     const s = Game.stats;
     h += '<h3>Gary’s record</h3>';
     h += `<dl class="pstats">${[['Level', Game.level], ['Day', Sky.day], ['Quid', wallet()], ['Locals sorted', s.kills], ['Bits removed', s.limbs + s.heads], ['Bosses', s.bosses], ['Times died', s.deaths], ['Times nicked', s.arrests], ['Things hit in cars', s.crashes]].map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`;
@@ -14306,7 +14411,7 @@ const UI = {
   mash(on) { $('#mashHint').hidden = !on; $('#tbUpL').hidden = !on; $('#tbUpR').hidden = !on; },
   wanted(n, up) {
     const t = $('#stars'); t.classList.remove('flash'); if (up) { void t.offsetWidth; t.classList.add('flash'); }
-    if (up && n > 0 && !this.wantTipShown && Settings.tips) { this.wantTipShown = true; setTimeout(() => { if (Game.wanted > 0 && Game.mode === 'play') this.toast('The police are after you. Get out of sight, pay a fine at the station, or get a respray at Dave’s.', 4.5); }, 3200); }
+    if (up && n > 0 && !this.wantTipShown && Settings.tips) { this.wantTipShown = true; setTimeout(() => { if (Game.wanted > 0 && Game.mode === 'play') this.toast('The police are after you. Get out of sight, pay a fine at the station, or get a respray at Juan’s.', 4.5); }, 3200); }
   },
   driving(on) { $('#carHud').hidden = !on; this.last.mph = null; this.syncControls(); },
   fade() { const f = $('#fade'); f.classList.remove('go'); void f.offsetWidth; f.classList.add('go'); },
@@ -14340,7 +14445,7 @@ const UI = {
     $('#shopName').textContent = cur.s.name; $('#shopQuid').textContent = wallet();
     $('#shopLine').textContent = SHOP_HELLO[cur.t] || 'Can I help you?';
     const fx = (it) => {
-      if (it[0].startsWith('w:')) { const W = WEAPONS[it[0].slice(2)]; return W ? `Weapon: ${W.cut ? 'sharp' : W.stab ? 'pointy' : 'blunt'}, ${W.L} cm, ${W.m < 0.9 ? 'light' : W.m < 1.6 ? 'hefty' : 'very heavy'}` : ''; }
+      if (it[0].startsWith('w:')) { const W = WEAPONS[it[0].slice(2)]; return W && W.gun ? `Gun: ${W.gun.mag} shot${W.gun.mag === 1 ? '' : 's'}, ${W.gun.auto ? 'keeps firing' : 'one at a time'}, ${W.L} cm` : W ? `Weapon: ${W.cut ? 'sharp' : W.stab ? 'pointy' : 'blunt'}, ${W.L} cm, ${W.m < 0.9 ? 'light' : W.m < 1.6 ? 'hefty' : 'very heavy'}` : ''; }
       const f = it[3] || {}, out = [];
       if (it[0] === 'shield') return 'A bin lid for your other arm. Blocks.';
       if (f.full) out.push('full heal, fixes legs'); if (f.heal) out.push(`+${f.heal} health`); if (f.stam) out.push(`+${f.stam} stamina`); if (f.bleed === 0) out.push('stops bleeding'); else if (f.bleed) out.push('slows bleeding');
@@ -14844,7 +14949,7 @@ const CarSys = {
   puncture(c, i) {
     const S = this.init(c); if (i === undefined) i = randi(0, 3);
     if (S.tyres[i]) return; S.tyres[i] = true;
-    if (c.player) { FX.text(c.x, c.y, c.z + c.T.H + 40, 'BANG! FLAT TYRE', '#ffd23f', 16); sfx('hitBlunt', { vol: 0.9, rate: 1.6 }); UI.toast('Flat tyre: she’ll pull to one side. Tyre weld from a petrol station, or new tyres at Dave’s.', 3); }
+    if (c.player) { FX.text(c.x, c.y, c.z + c.T.H + 40, 'BANG! FLAT TYRE', '#ffd23f', 16); sfx('hitBlunt', { vol: 0.9, rate: 1.6 }); UI.toast('Flat tyre: she’ll pull to one side. Tyre weld from a petrol station, or new tyres at Juan’s.', 3); }
   },
   tops(c) { return c.gb.n === 3 ? GEARS.n3 : GEARS.n5; },
   /* engine speed for a gear at a road speed: 1 is the red line */
@@ -15016,7 +15121,7 @@ function setupPetrol() {
   const want = [[70000, 60000, 'Muddle Petroleum'], [88000, 31000, 'Shell-shocked Fuels'], [36000, 52000, 'Pump & Circumstance']];
   for (const [x, y, name] of want) {
     let best = null, bd = 1e18;
-    for (const s of MAP.shops) { if (s.type !== 'generic' || SHOP_BY_NAME[s.name] || s.petrol) continue; const d = (s.x - x) ** 2 + (s.y - y) ** 2; if (d < bd) { bd = d; best = s; } }
+    for (const s of MAP.shops) { if (s.type !== 'generic' || SHOP_BY_NAME[s.was || s.name] || s.petrol) continue; const d = (s.x - x) ** 2 + (s.y - y) ** 2; if (d < bd) { bd = d; best = s; } }
     if (best) { best.petrol = true; best.oldName = best.oldName || best.name; best.name = name; PETROL.push(best); }
   }
 }
@@ -15089,7 +15194,7 @@ const JOB_SPOTS = {
   pub: { pay: 16, open: [12, 24], verb: 'pull pints and break up arguments' }, corner: { pay: 12, open: [6, 22], verb: 'stack shelves and sell newspapers' },
   bakery: { pay: 13, open: [5, 15], verb: 'knead dough at an ungodly hour' }, chemist: { pay: 15, open: [9, 18], verb: 'count pills and look concerned' },
   diy: { pay: 14, open: [8, 18], verb: 'cut keys and sell the wrong screws' }, pound: { pay: 12, open: [9, 18], verb: 'price everything at a pound' },
-  sports: { pay: 14, open: [9, 18], verb: 'fold football shirts' }, garage: { pay: 18, open: [8, 18], verb: 'help Dave with cars of uncertain origin' },
+  sports: { pay: 14, open: [9, 18], verb: 'fold Juan shirts' }, garage: { pay: 18, open: [8, 18], verb: 'help Dave with cars of uncertain origin' },
   icecream: { pay: 13, open: [10, 19], verb: 'scoop 99s for sticky children' },
 };
 const RANKS = [['Trainee', 0, 1], ['Crew', 3, 1.35], ['Supervisor', 8, 1.7], ['Manager', 15, 2.2], ['Area Manager', 25, 2.8]];
@@ -15204,7 +15309,7 @@ const Life = {
     }
     if (!this.premises.length) {
       for (const [name, price] of SHOP_SPOTS) {
-        const ss = MAP.shops.filter((s) => s.type === 'generic' && !SHOP_BY_NAME[s.name] && !s.petrol && !s.forSale && (World.districtAt(s.x, s.y) || {}).name === name);
+        const ss = MAP.shops.filter((s) => s.type === 'generic' && !SHOP_BY_NAME[s.was || s.name] && !s.petrol && !s.forSale && (World.districtAt(s.x, s.y) || {}).name === name);
         if (!ss.length) continue;
         const s = ss[Math.floor(ss.length / 2)]; s.oldName = s.oldName || s.name; s.premPrice = price; this.premises.push(s);
       }
@@ -15271,7 +15376,7 @@ const Life = {
     const props = Object.entries(this.props);
     h += `<h4>Property</h4><p class="note">${props.length ? props.map(([k, P]) => `${this.houseName(this.houseByKey(k))}${P.let ? ' (let out)' : ''}`).join(' · ') : 'Houses with green “For sale” signs can be bought. Empty shops can become businesses.'}</p>`;
     const biz = Object.entries(this.biz);
-    if (biz.length) h += `<h4>Businesses</h4><p class="note">${biz.map(([, B]) => `${B.name}: £${B.till || 0} in the till`).join(' · ')}</p>`;
+    if (biz.length) h += `<h4>Businesses</h4><p class="note">${biz.map(([, B]) => `${B.name} (${BIZ_KINDS[B.kind].kind.toLowerCase()}): £${B.till || 0} in the till`).join(' · ')}</p>`;
     if (typeof Crime !== 'undefined') h += Crime.journalHtml();
     return h;
   },
@@ -16130,7 +16235,7 @@ const DRINKS = {
 };
 const DRUNK_LV = [[0, 'Sober', ''], [1.5, 'Tipsy', 'yel'], [4, 'Merry', 'yel'], [8, 'Drunk', 'red'], [13, 'Hammered', 'red'], [19, 'Wrecked', 'red']];
 const DRUNK_PASS = 24;
-const DRUNK_SHOUTS = ['I LOVE YOU, MATE. I LOVE ALL OF YOU.', 'WHO WANTS IT? ANYONE? ...no? Fair enough.', 'Ohhh Muddleton-on-Seaaa, you’re the only one for meee...', 'I’m not drunk. I’m TIRED.', 'Where’s my house gone?', 'I could have been a footballer, me.', 'KEBAB. I need a kebab.', 'Has anyone seen my other shoe?', 'This town... this town is BEAUTIFUL.', 'Shhhh. Shhhhhhh. Listen. ...No, it’s gone.'];
+const DRUNK_SHOUTS = ['I LOVE YOU, MATE. I LOVE ALL OF YOU.', 'WHO WANTS IT? ANYONE? ...no? Fair enough.', 'Ohhh Muddleton-on-Seaaa, you’re the only one for meee...', 'I’m not drunk. I’m TIRED.', 'Where’s my house gone?', 'I could have been a Juan player, me.', 'KEBAB. I need a kebab.', 'Has anyone seen my other shoe?', 'This town... this town is BEAUTIFUL.', 'Shhhh. Shhhhhhh. Listen. ...No, it’s gone.'];
 const DRUNK_SEEN = ['You’ve had a skinful, mate.', 'Go home, you’re drunk.', 'Is he alright?', 'Lightweight.', 'Someone call his mum.', 'Not again.', 'Steady on, Gary.', 'It’s not even dark yet.'];
 const DRUNK_SICK = ['URGH!', 'Oh, for— my SHOES!', 'That’s disgusting.', 'Every Saturday.', 'Not on the war memorial!'];
 const RIVALS = ['Big Sue', 'Pint-a-Minute Pete', 'Granddad Alf', 'Two-Bellies Barry', 'Little Kev', 'Auntie Brenda'];
@@ -25972,7 +26077,7 @@ const Hover = {
       return r;
     }
     const r = _bp.call(this, c, h, thr, steer);
-    if (T.oars || T.name === 'Swan Pedalo') c.rowA = ((c.rowA || 0) + Math.abs(c.speed) * 0.012 * h + (c.player && Math.abs(thr) > 0 ? 3 * h : 0)) % (TAU * 100);
+    if (T.oars || T.was === 'Swan Pedalo') c.rowA = ((c.rowA || 0) + Math.abs(c.speed) * 0.012 * h + (c.player && Math.abs(thr) > 0 ? 3 * h : 0)) % (TAU * 100);
     return r;
   };
   const _draw = Cars.draw;
@@ -26310,7 +26415,7 @@ const Proj = {
 }
 /* the shops stock them */
 SHOP_ITEMS.pawn.push(['w:pistol', 'Service Pistol (serial number filed off)', 300], ['w:sawnoff', 'Sawn-Off Shotgun', 350], ['w:lever', 'Lever-Action Rifle (cowboy film prop, apparently)', 500], ['w:boltrifle', 'Old Bolt-Action Rifle (grandad’s)', 600]);
-SHOP_ITEMS.sports.push(['w:bat', 'Baseball bat', 30], ['w:hockey', 'Hockey stick', 25], ['w:longbow', 'Longbow (archery club)', 200], ['w:crossbow', 'Crossbow', 450], ['w:speargun', 'Speargun', 300]);
+SHOP_ITEMS.sports.push(['w:bat', 'Baseball bat', 30], ['w:hockey', 'Hockey stick', 25], ['w:longbow', 'Longbow (Juan club)', 200], ['w:crossbow', 'Crossbow', 450], ['w:speargun', 'Speargun', 300]);
 SHOP_ITEMS.diy.push(['w:crowbar', 'Crowbar', 15], ['w:sledge', 'Sledgehammer', 35], ['w:machete', 'Machete (for brambles)', 25], ['w:pickaxe', 'Pickaxe', 35], ['w:fireaxe', 'Fire axe', 45], ['w:nailgun', 'Nail gun', 250], ['w:chainsaw', 'Chainsaw', 180]);
 SHOP_ITEMS.garage.push(['w:pump', 'Pump-Action Shotgun (for the foxes)', 550], ['w:flaregun', 'Flare gun', 60]);
 
@@ -27339,7 +27444,7 @@ const AbroadGen = {
     J.signs = []; const signIdx = new Map();
     const sign = (text, bg, fg, style) => { const k = text + bg; if (signIdx.has(k)) return signIdx.get(k); if (J.signs.length >= ABROAD_SIGNS.length) return ABROAD_SIGNS[0]; const i = ABROAD_SIGNS[J.signs.length]; J.signs.push({ i, text, bg, fg, style: style || 'flat' }); signIdx.set(k, i); return i; };
     const SHOP_T = [['bakery', '#7a4a1e', '#f6e8c8', 'bakery'], ['pharmacy', '#1f7a3a', '#ffffff', 'chemist'], ['supermarket', '#c8102e', '#ffffff', 'corner'], ['cafe', '#3a2a1e', '#f2e0c0', 'cafe'], ['restaurant', '#6a1f25', '#f6f0e0', 'cafe'], ['bar', '#1d3b5c', '#f2d21b', 'pub'], ['bank', '#0f3a6a', '#ffffff', 'generic'], ['post', '#f2c51b', '#1a1a1a', 'generic'], ['hotel', '#2a2a2a', '#e8c890', 'generic'], ['market', '#2f6b3a', '#ffffff', 'corner']];
-    const shopSigns = SHOP_T.map(([k, bg, fg, type]) => ({ k, type, i: sign(Lang.sign(L, k), bg, fg, k === 'bar' || k === 'hotel' ? 'lit' : 'flat'), name: Lang.sign(L, k) }));
+    const shopSigns = SHOP_T.map(([k, bg, fg, type]) => ({ k, type, i: sign('JUAN', bg, fg, k === 'bar' || k === 'hotel' ? 'lit' : 'flat'), name: 'Juan' }));
     if (J.place) J.welcomeSign = sign(Lang.sign(L, 'welcome', placeName), '#1d3b5c', '#ffffff', 'flat');
     /* --- buildings, block by block, each block seeded from where it is --- */
     let blocks = 0, specials = { worship: 0, police: 0, hospital: 0, fuel: 0, market: 0 };
@@ -29285,7 +29390,7 @@ const CopAI = {
         this.landed(f, ACT.TACKLE); T.takeHit({ dmg: rand(3, 8), type: 'blunt', part: 'torso', from: f, weapon: null, x: T.x, y: T.y, z: T.bz + 80, dx: ux, dy: uy, dz: 0, speed: 500, imp: 200, cause: 'tackle' });
         if (T.state !== 'dead') { T.t.grace = 0; if (T.upright) { T.hush = true; T.knockDown(vx * 0.75, vy * 0.75); } if (T.weapon && chance(0.45)) T.dropWeapon(true); }
         for (const o of C.units) if (o.cop) o.cop.hold = false; C.nhold = 0;
-        f.hush = true; f.knockDown(vx * 0.55, vy * 0.55); f.downDur = 0.5; a.pinT = 1.5; f.t.grace = 0; if (nearCam(T.x, T.y, 3000)) FX.text(T.x, T.y, T.bz + 130, T.isPlayer ? 'RUGBY TACKLED' : 'TACKLED', '#ffd23f', 18); this.say(C, f, 'tackle', true);
+        f.hush = true; f.knockDown(vx * 0.55, vy * 0.55); f.downDur = 0.5; a.pinT = 1.5; f.t.grace = 0; if (nearCam(T.x, T.y, 3000)) FX.text(T.x, T.y, T.bz + 130, T.isPlayer ? 'JUAN TACKLED' : 'TACKLED', '#ffd23f', 18); this.say(C, f, 'tackle', true);
       } else { T.poise -= 35; T.vx += ux * 140; T.vy += uy * 140; f.knockDown(vx * 0.4, vy * 0.4); f.downDur = rand(1.1, 1.7); this.say(C, f, 'tmissed', true); if (T.isPlayer) FX.text(T.x, T.y, T.bz + 190, 'SHRUGGED HIM OFF', '#6fe28f', 15); }
       return;
     }
@@ -31904,9 +32009,10 @@ const PnoPack = {
    button, the screen and GitHub's CHANGELOG.md all come from this list.
    d: the day. t: what it was. x: the details. only: 'page' (the Claude version) or 'gh' (the GitHub version). */
 const UPDATES = [
+  { d: '2026-12-27', t: 'Juan', only: 'gh', x: ['Every vehicle, weapon, business and sport is now called Juan. Lists you pick from say what sort of Juan it is.', 'The game opens on a lesson about how horses move. Type the password in the bottom right corner to play.'] },
   { d: '2026-12-27', t: 'Cloth, physics and real walking', x: ['Clothes move: hems, sleeves, trouser legs and long hair swing, catch the wind and crease where an arm or leg bends. Gaius’s leather skirt is made of real hanging strips.', 'Washing on the line, flags, shop awnings, market stalls, bunting and pub signs blow about, and move when you walk through them, shoot them or blow something up nearby.', 'About 1,700 things in the street can be knocked over, stacked, kicked, shot or driven through: bins, crates, barrels, café tables, cones, boards and more. Street lamps and bollards come down if you hit them fast enough.', 'People walk and run properly: heel first and off the toes, planted feet that don’t slide, hips and arms that swing, weight shifted from leg to leg, and a lean into turns. Your own view moves with your steps, and what you’re holding trails and kicks. Turn off screen shake in Settings to keep the view steady.', 'Weathered walls and roofs, patched and cracked tarmac, puddles that reflect the street, real rooms behind shop and house windows, telegraph poles, aerials, dishes, drains and trees that bend with the wind.'] },
   { d: '2026-12-27', t: 'Horse', only: 'gh', x: ['Horse.'] },
-  { d: '2026-12-26', t: 'People, streets and cars that look real', x: ['69 real-looking adults in place of the cartoon ones: proper faces, hair and clothes. They blink, talk, close their fingers round what they hold, and wounds soak into what they’re wearing.', 'Photographed brick, slate, tarmac, paving, grass and sand on every building and street, here and abroad.', 'Trees with real leaves, grass you can see the blades of, and front doors, curtains and blinds that differ from house to house.', 'Everyday cars and vans redrawn with modern faces, darker glass and UK number plates.', '35 hand weapons remade from the real things, from the gladius and the claymore to a cricket bat and a garden gnome, and you carry them where you can see them.', 'Gaius’s helmet, belt and leather skirt remade.', 'Fixed: windows and street lamps now go dark in a power cut, and the power station’s rooms are lit again.'] },
+  { d: '2026-12-26', t: 'People, streets and cars that look real', x: ['69 real-looking adults in place of the cartoon ones: proper faces, hair and clothes. They blink, talk, close their fingers round what they hold, and wounds soak into what they’re wearing.', 'Photographed brick, slate, tarmac, paving, grass and sand on every building and street, here and abroad.', 'Trees with real leaves, grass you can see the blades of, and front doors, curtains and blinds that differ from house to house.', 'Everyday cars and vans redrawn with modern faces, darker glass and UK number plates.', '35 hand weapons remade from the real things, and you carry them where you can see them.', 'Gaius’s helmet, belt and leather skirt remade.', 'Fixed: windows and street lamps now go dark in a power cut, and the power station’s rooms are lit again.'] },
   { d: '2026-12-26', t: 'Five songs built into Street Piano', only: 'page', x: ['Chimera’s Theme, String Theocracy, Caravan (the Whiplash finale), Pride of Rasonia and Bloody Devastation are in the list from the start. Nothing to upload.', 'Best scores from the song pack carry over.'] },
   { d: '2026-12-26', t: 'Songs you add stay added', only: 'gh', x: ['Add a song or a song pack once and the game asks your browser to keep it for good, so you don’t have to add it each time.'] },
   { d: '2026-12-26', t: 'Update log', x: ['This page. It’s on the main menu and the pause menu, and the menu button tells you when there’s something new.'] },
@@ -31925,7 +32031,7 @@ const UPDATES = [
   { d: '2026-12-18', t: 'Ambulances, fire engines and proper police chases', x: ['Somebody rings 999, paramedics treat the living, and a fire crew puts out the wrecks.', 'Police box you in and spin you out.', 'Sun shadows, fixed cockpit views and blood that pools.'] },
   { d: '2026-12-18', t: 'Wounds, X-rays and the Speed Strip', x: ['Shots and blades hit real organs and bones, with an X-ray kill cam and death screen.', 'Wounds you can see on people and damage you can see on vehicles.', 'A two-kilometre strip with timing and records, and a box for your own name.'] },
   { d: '2026-12-18', t: 'Soft-body crashes and better models', x: ['Cars crumple, and lose their doors, bonnets and wheels.', 'Jets, tanks, boats and street furniture rebuilt from real reference.'] },
-  { d: '2026-12-17', t: 'Supercars, tanks and realistic sound', x: ['A Porsche 919 Evo, twelve supercars and hypercars, and five tanks.', 'Engines built from their cylinders firing, and sounds that come from where they happen.', 'Touch buttons for everything the keyboard could do.'] },
+  { d: '2026-12-17', t: 'Supercars, tanks and realistic sound', x: ['An automatic racing car, twelve supercars and hypercars, and five tanks.', 'Engines built from their cylinders firing, and sounds that come from where they happen.', 'Touch buttons for everything the keyboard could do.'] },
   { d: '2026-12-15', t: 'Drink, driving and a gear stick', x: ['Getting drunk, and the hangover.', 'Faster, slidier cars, all manual, with a gear stick and a clutch.'] },
   { d: '2026-12-15', t: 'More to do in town', x: ['Muggings, pickpockets and drunks in the street.', 'Jobs, rent, houses, businesses, gangs and burglary.', 'Snappier controls, and layouts for phones and tablets.'] },
   { d: '2026-12-14', t: 'Jets, warships and gun sights', x: ['Fighter jets from six countries, warships, and a sandbox with infinite money.', 'Seven guns with real sights to look down.'] },
@@ -32630,7 +32736,7 @@ uniform sampler2DArray u_tex;`);
   const _tb = TEX.build; TEX.build = function (size) { _tb.call(this, size); try { Photo.begin(); } catch (e) { console.error('surfaces', e); Photo.on = false; } };
 }
 /* ---------- number plates you can read: yellow at the back, white at the front ---------- */
-const PLATES = ['BR17 TSH', 'GL65 DYS', 'WE70 KRB', 'LK21 VAN'];
+const PLATES = ['JU4N 1', 'JU4N 2', 'JU4N 3', 'JU4N 4'];
 PLATES.forEach((t, i) => { for (const [k, bg] of [['F', '#eef0ee'], ['R', '#f0c81c']]) TEX.def('reg' + k + i, 'mat', (g, m, S) => { g.fillStyle = bg; g.fillRect(0, 0, S, S); g.strokeStyle = 'rgba(0,0,0,0.35)'; g.lineWidth = 3; g.strokeRect(3, 6, S - 6, S - 12); g.save(); g.translate(S / 2, S / 2); g.rotate(Math.PI); g.scale(1, 4.5); g.fillStyle = '#141414'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = '800 41px "Arial Narrow", "Barlow Semi Condensed", Arial, sans-serif'; g.fillText(t, 0, 2, S - 22); g.restore(); }); });
 {
   const _cd = Cars.draw; Cars.draw = function (c, inside) {
@@ -34967,6 +35073,38 @@ SHOP_ITEMS.pier = [['carrot', 'A carrot for Juan', 1, { carrot: true }], ...SHOP
   const _b = Shops.buy; Shops.buy = function (i) { const it = this.cur && this.cur.items[i], q = Game.quid, r = _b.call(this, i); if (it && it[0] === 'carrot' && Game.quid < q) { HORSE.fed = (HORSE.fed || 0) + 1; UI.toast(HORSE.fed === 1 ? 'Juan takes the carrot. He doesn’t say thank you.' : HORSE.fed === 10 ? 'Ten carrots. Juan nods, once. You’re friends now.' : pick(['Juan eats it slowly, holding eye contact.', 'Crunch.', 'Juan would like another.', 'Juan looks out over the balcony. He’s thinking about carrots.']), 2.6); } return r; };
 }
 
+/* ---- ng/60_juan.js ---- */
+/* ================= everything is Juan =================
+   Vehicles, weapons, businesses and sports all go by the one name. The game still needs to tell them apart, so the old name
+   is kept in .was, and lists you choose from say what each Juan is. */
+const JUAN = {
+  mph: (v) => Math.round(v * 0.0224),
+  /* what sort of Juan it is, for the spawn list and the garage */
+  car(t) { const T = CAR_TYPES[t], k = T.tank ? 'tank' : T.heli ? 'helicopter' : T.kind === 'jet' ? (T.prop ? 'propeller plane' : T.L > 3000 ? 'airliner' : 'jet') : T.kind === 'boat' ? (T.L > 6000 ? 'ship' : 'boat') : T.bike ? 'motorbike' : T.L < 260 ? 'very small' : T.L > 700 ? 'lorry or bus' : T.maxSp > 6000 ? 'supercar' : 'car'; return `Juan <small>${k}, ${JUAN.mph(T.maxSp)} mph</small>`; },
+  wpn(k) { const W = WEAPONS[k]; return `Juan <small>${W.gun ? `${W.gun.mag} shot${W.gun.mag === 1 ? '' : 's'}` : W.cut > 0.6 ? 'sharp' : W.stab > 0.6 ? 'pointy' : 'blunt'}, ${Math.round(W.L)} cm</small>`; },
+  shops() {
+    for (const s of MAP.shops || []) { if (s.name === 'Juan') continue; const lone = /^(A&E|Muddleton Police)/.test(s.name); if (lone) continue;
+      if (/^Empty shop to let/.test(s.name)) { if (!s.was) s.was = s.oldName || 'Empty'; s.name = s.name.replace('Empty shop to let', 'Empty Juan to let'); } else if (!/^Empty Juan/.test(s.name)) { if (!s.was || !/\(yours\)|Petroleum/.test(s.name)) s.was = s.name; s.name = /\(yours\)/.test(s.name) ? 'Juan (yours)' : 'Juan'; } }
+    for (const p of MAP.pois || []) if (/^(arcade|dave|brewery|stadium)$/.test(p.id)) p.name = 'Juan'; else if (/^Bowling/.test(p.name || '')) p.name = 'Juan green';
+  },
+  /* signs that belong to a business; the police, the hospital and the council keep theirs */
+  signs: new Set(['ROSE & CROWN', 'GOLDEN PIER HORSE', 'MUDDLETON ALES', 'DODGY DAVE’S MOTORS', 'MUDDLETON TOWN FC', 'DIY BARN', 'QUIDLAND', 'VACANCIES', 'NO VACANCIES', 'SEA VIEW B&B', 'THE GULLS REST', 'BELLA VISTA', 'DUNROAMIN', 'MUDDLETON GAZETTE', 'GRIMLEY & SONS SOLICITORS', 'THE OLD PRINT WORKS', 'FLIGHTS ABROAD']), shop: 0,
+};
+for (const T of Object.values(CAR_TYPES)) { T.was = T.name; T.name = 'Juan'; }
+for (const W of Object.values(WEAPONS)) if (W.name) { W.was = W.name; W.name = 'Juan'; }
+for (const L of Object.values(SHOP_ITEMS)) for (const it of L) if (typeof it[0] === 'string' && (it[0].startsWith('w:') || it[0] === 'shield')) it[1] = /\(/.test(it[1]) ? it[1].replace(/^[^(]*/, 'Juan ') : 'Juan';
+for (const c of CARDS) if (c.weapon) { c.was = c.name; c.name = 'Juan'; }
+for (const B of Object.values(BIZ_KINDS)) B.name = 'Juan';
+for (const k in JOB_NAMES) JOB_NAMES[k] = `Juan (${JOB_NAMES[k].replace(/^Dave’s /, '').toLowerCase()})`;
+['Juan (short)', 'Juan (big)', 'Juan (long)', 'Juan (chopper)', 'Juan (flat)'].forEach((n, i) => { if (DUEL_WPN[i]) DUEL_WPN[i].name = n; });
+JOB_NAMES.sports = 'Juan (Juan shop)';
+{
+  const _s = TEX.addSign; TEX.addSign = function (t, ...r) { return _s.call(this, JUAN.shop || JUAN.signs.has(t) ? 'JUAN' : t, ...r); };
+  const _u = CITY.shopUnit; CITY.shopUnit = function (...a) { JUAN.shop++; try { return _u.apply(this, a); } finally { JUAN.shop--; } };
+  const _w = Life.applyWorld; Life.applyWorld = function (...a) { for (const k in this.biz) this.biz[k].name = 'Juan'; const r = _w.apply(this, a); JUAN.shops(); return r; };
+  const _r = Game.resetWorld; Game.resetWorld = function (...a) { const r = _r.apply(this, a); JUAN.shops(); return r; };
+}
+
 /* ---- 25_main.js ---- */
 /* ================= boot + main loop ================= */
 const Boot = {
@@ -35030,7 +35168,7 @@ const Boot = {
   },
   shot(x, y, z, yaw, pitch, t) { if (t !== undefined) Sky.setTime(t); Cam.x = x; Cam.y = y; Cam.z = z; Cam.yaw = yaw; Cam.pitch = pitch; R3.frame(0.016); return R3.stats; },
 };
-Boot.run().catch((e) => { console.error(e); window.__ERR = String((e && e.stack) || e); try { UI.loadFailed('The town failed to build. Try reloading the page.'); } catch (er) {} });
+window.__gate.then(() => Boot.run()).catch((e) => { console.error(e); window.__ERR = String((e && e.stack) || e); try { UI.loadFailed('The town failed to build. Try reloading the page.'); } catch (er) {} });
 
 })();
 </script>

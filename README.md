@@ -6,6 +6,8 @@ A first-person open-world gladiator game in a drizzly British seaside town: awkw
 
 The game is `index.html` plus two folders of pictures, `people` and `mats`. There is nothing to install or build: host it anywhere that serves static files. (Opened straight from a folder on your computer it still plays, but browsers stop it reading the folders next to it, so you get the older drawn look.)
 
+It opens on a lesson about how horses move; type the password in the bottom right corner to play. Every vehicle, weapon, business and sport in this version is called Juan.
+
 ## Put it on GitHub Pages
 
 1. On github.com, create a new **public** repository (for example `average-british-street`).
@@ -30,7 +32,7 @@ What changed and when: [CHANGELOG.md](CHANGELOG.md), or **Update log** on the ga
 - A life to run: food, sleep and weekly rent; shift work with promotions; houses and businesses to buy.
 - Deeper fights and crime: parries, weapon wear, bandages, two estate gangs, evidence and police appeals, burglary, roadblocks with stingers.
 - Faster cars with very little grip: wheelspin, slides, handbrake turns, brakes that lock in the rain, and a manual gearbox in every car but one, with an H-pattern stick and a clutch (stall it, crunch it, bounce it off the limiter). Plus petrol and parts that break.
-- A Porsche 919 Evo on the RAF apron: the only automatic in town, in its white, black and red colours. Twelve made-up supercars and hypercars in traffic and on Dave's lot, five main battle tanks with turning turrets and main guns, and a proper sense of speed (wider view, blur, streaks and wind noise).
+- An automatic racing car on the RAF apron: the only automatic in town, in its white, black and red colours. Twelve made-up supercars and hypercars in traffic and on Dave's lot, five main battle tanks with turning turrets and main guns, and a proper sense of speed (wider view, blur, streaks and wind noise).
 - Sound that behaves like sound: engines built from each cylinder's exhaust pulses in its real firing order, sounds placed in the world (stereo, travel time, air muffling far sounds, more echo with distance, walls in between), Doppler on passing cars and sirens, bullet cracks, echoing streets, waves on the beach and birds by day.
 - Smooth, more realistic car bodies (proper wheel arches, glasshouse, lamps, bumpers, UK plates, alloy wheels) and soft-body crashes like BeamNG: a node-and-beam frame in each car that bends for good, crumpled and scraped panels, and bumpers, bonnets, doors, glass and wheels that come off.
 - Military and street models reworked from real reference: the RAF's Typhoon (canards, chin intake, wingtip pods) and Red Arrows Hawk, tanks with real tracks, paired road wheels, skirts, stowage and sights, a Type 45 destroyer with its tall SAMPSON mast, a proper jet ski and speedboat, and a Royal Mail pillar box and modern bus shelter.
