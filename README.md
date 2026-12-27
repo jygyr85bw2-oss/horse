@@ -4,7 +4,7 @@ Science lessons about horses that you can play with in a browser.
 
 **How a horse moves: speed and motion.** The four gaits, with a diagram that shows when each foot is on the ground. How to work out speed from the length of a stride, with a calculator. A short quiz at the end.
 
-The password box in the bottom right corner opens the next part.
+Open it in a browser and have a go.
 
 ## Put it online
 
