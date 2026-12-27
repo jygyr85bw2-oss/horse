@@ -4,8 +4,9 @@
 
 ### Juan
 
-- Every vehicle, weapon, business and sport is now called Juan. Lists you pick from say what sort of Juan it is.
-- The game opens on a lesson about how horses move. Type the password in the bottom right corner to play.
+- Every vehicle and weapon has a Juan name: the Juan 919 Evo, the Juan-22 Raptor, HMS Juandefatigable, the Juanthrower. Businesses and sports are all just Juan.
+- The sandbox lists are Juancar, Juanboat, Juancraft, Juanner and so on.
+- The game opens on a lesson about how horses move. Type the password in the bottom right corner, and Juan lets you in.
 
 ### Cloth, physics and real walking
 
@@ -27,7 +28,7 @@
 - Photographed brick, slate, tarmac, paving, grass and sand on every building and street, here and abroad.
 - Trees with real leaves, grass you can see the blades of, and front doors, curtains and blinds that differ from house to house.
 - Everyday cars and vans redrawn with modern faces, darker glass and UK number plates.
-- 35 hand weapons remade from the real things, and you carry them where you can see them.
+- 35 hand weapons remade from the real things, from the Juan Gladius and Juan’s Claymore to a Juan Bat and a Juan Gnome, and you carry them where you can see them.
 - Gaius’s helmet, belt and leather skirt remade.
 - Fixed: windows and street lamps now go dark in a power cut, and the power station’s rooms are lit again.
 
@@ -135,7 +136,7 @@
 
 ### Supercars, tanks and realistic sound
 
-- An automatic racing car, twelve supercars and hypercars, and five tanks.
+- A Juan 919 Evo, twelve supercars and hypercars, and five tanks.
 - Engines built from their cylinders firing, and sounds that come from where they happen.
 - Touch buttons for everything the keyboard could do.
 
